@@ -1,0 +1,9 @@
+# Milestone 3, Task 6: cats firing at night (trails, impact sparks, ring, muzzle flash, frost flakes). Run with --fresh:
+#   3ds/tools/emu_run.sh --fresh 3ds/tools/m3_shots.txt build/3ds_m3_shots
+w30 A w45
+set:mixed
+RT w4 RT w2 set:mice
+A A w20
+shot:s0 w1 shot:s1 w1 shot:s2 w1 shot:s3 w1 shot:s4 w1 shot:s5 w1 shot:s6 w1 shot:s7 w1 shot:s8 w1 shot:s9
+w1 shot:t0 w1 shot:t1 w1 shot:t2 w1 shot:t3 w1 shot:t4 w1 shot:t5 w1 shot:t6 w1 shot:t7 w1 shot:t8 w1 shot:t9
+quit

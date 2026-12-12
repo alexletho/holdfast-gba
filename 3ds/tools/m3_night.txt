@@ -1,0 +1,6 @@
+# Milestone 3, night effects: wall bites (dust, shake), the Rat King's steps, its burst flash. Run with --fresh:
+#   3ds/tools/emu_run.sh --fresh 3ds/tools/m3_night.txt build/3ds_m3_night
+w30 A w45 A L w10 shot:pre RT w4 RT w2 shot:rt w30 set:boss w10 A A w40
+shot:a0 w3 shot:a1 w3 shot:a2 w3 shot:a3 w3 shot:a4 w3 shot:a5 w3 shot:a6 w3 shot:a7 w3 shot:a8 w3 shot:a9
+w3 shot:b0 w3 shot:b1 w3 shot:b2 w3 shot:b3 w3 shot:b4 w3 shot:b5 w3 shot:b6 w3 shot:b7 w3 shot:b8 w3 shot:b9
+quit

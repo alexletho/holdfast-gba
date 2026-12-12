@@ -1,0 +1,14 @@
+# Milestone 4 art sample: the guide (idle and talking, at 1x and 2.4x) and the title logo on the bottom screen.
+#   3ds/tools/emu_run.sh --fresh 3ds/tools/m4_art_sample.txt .superpowers/sdd/2026-12-06-3ds-milestone-4-menus-audio/task-4-emu
+w30
+A w45
+set:art=1 w20 shot:guide_a
+w3 shot:guide_b
+w2 shot:guide_c
+w4 shot:guide_d
+set:art=3 w10 shot:guide_big_a
+w5 shot:guide_big_b
+w3 shot:guide_big_c
+w1 shot:guide_big_d
+set:art=2 w5 shot:logo
+quit

@@ -1,0 +1,11 @@
+# Milestone 3, Task 7: dusk, full night with lantern and cat glows, dawn. Run with --fresh:
+#   3ds/tools/emu_run.sh --fresh 3ds/tools/m3_light.txt build/3ds_m3_light
+w30 A w45
+set:mixed
+w20 shot:day0
+RT w4 RT w2 set:mice
+w38 shot:dusk0 w6 shot:dusk1
+w100 shot:night0 w1 shot:night1 w1 shot:night2 w1 shot:night3 w1 shot:night4 w1 shot:night5
+w1 shot:night6 w1 shot:night7
+set:endnight w30 shot:dawn0 w10 shot:dawn1 w40 shot:dawn2
+quit

@@ -1,0 +1,5 @@
+# Milestone 3, task 8: the 240-mouse crowd at 4x in event 3, for the CPU readout on the bottom screen. Run with --fresh:
+#   3ds/tools/emu_run.sh --fresh 3ds/tools/m3_crowd_storm.txt .superpowers/sdd/2026-12-05-3ds-milestone-3-effects/task-8-emu/<fresh folder>
+w30 A w45 set:event=3 RT w4 RT w2 set:mixed set:crowd set:hearts=50 w5 shot:crowd1x
+A A w6 shot:crowd4x_a w4 shot:crowd4x_b w4 shot:crowd4x_c w4 shot:crowd4x_d
+quit

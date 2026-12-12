@@ -575,7 +575,46 @@ static void test_tower_range(void) {
     }
 }
 
-// Bonus and event changes: no windows at the start, Piercing Shots on Archer Cats, Deep Pockets and
+// A full field that dies in one step fills the combat log; the night-over event still gets through.
+static void test_night_over_on_full_log(void) {
+    static Game g;
+    static CombatLog cl;
+    game_new(&g, 5);
+    for (int y = 0; y < BH; y++) for (int x = 0; x < BW; x++) { g.board[y][x].tier = 0; g.board[y][x].kind = K_CACHE; g.cooldown[y][x] = 0; }
+    g.phase = PH_NIGHT; g.nPlan = 0; g.nextSpawn = 0; g.nEnemies = 0; g.event = EVT_NONE;
+    for (int i = 0; i < MAX_ENEMIES; i++)
+        g.enemies[g.nEnemies++] = (Enemy){5 * Q16, 0, 512, (uint16_t)(2000 + i), E_GRUNT, (uint8_t)(i % BW), 0, 0};
+    game_step_night(&g, &cl);
+    CHECK(g.phase != PH_NIGHT, "the night ends when the last mice die");
+    CHECK(cl.n > 0 && cl.e[cl.n - 1].type == CE_NIGHT_OVER, "night-over is logged even when the log is full");
+}
+
+// A Rat King that bursts on a crowded field: the mice that don't fit wait at sea, none are lost.
+static void test_burst_on_full_field(void) {
+    static Game g;
+    static CombatLog cl;
+    game_new(&g, 99);
+    g.day = 42;   // bursts into 30 mice
+    for (int y = 0; y < BH; y++) for (int x = 0; x < BW; x++) { g.board[y][x].tier = 0; g.board[y][x].kind = K_CACHE; g.cooldown[y][x] = 0; }
+    g.phase = PH_NIGHT; g.nPlan = 0; g.nextSpawn = 0; g.nEnemies = 0; g.event = EVT_NONE;
+    int32_t hp = 1000 * 256;
+    for (int i = 0; i < MAX_ENEMIES - 6; i++)   // 90 tough mice far from the wall
+        g.enemies[g.nEnemies++] = (Enemy){5 * Q16, hp, hp, (uint16_t)(1000 + i), E_GRUNT, (uint8_t)(i % BW), 0, 0};
+    g.enemies[g.nEnemies++] = (Enemy){3 * Q16, 0, 9 * 256, 900, E_BOSS, 2, 0, 0};   // a King about to die
+    game_step_night(&g, &cl);
+    CHECK(g.nEnemies == MAX_ENEMIES, "the burst fills the field");
+    CHECK(g.nPlan - g.nextSpawn == 30 - 6, "the other 24 burst mice wait at sea");
+    for (int i = g.nextSpawn; i < g.nPlan; i++)
+        CHECK(g.plan[i].type == E_GRUNT && g.plan[i].col == 2, "waiting mice are Mice in the King's lane");
+    for (int i = 0; i < g.nEnemies; i++) if (g.enemies[i].maxhp == hp) g.enemies[i].hp = 0;   // clear the 90
+    game_step_night(&g, &cl);
+    game_step_night(&g, &cl);
+    CHECK(g.nextSpawn == g.nPlan, "the waiting mice come in once there is room");
+    CHECK(g.nEnemies == 30, "all 30 burst mice are on the field");
+    CHECK(g.phase == PH_NIGHT, "the night goes on");
+}
+
+// Bonus and event changes: no windows at the start, Archer Cats hit one mouse (Piercing Shots retired), Deep Pockets and
 // Bounty Week at 8/10/12 %, icebergs I-III as rewards.
 static int hits_on(const Game *g, int id) {
     for (int i = 0; i < g->nEnemies; i++) if (g->enemies[i].id == id) return g->enemies[i].hp < g->enemies[i].maxhp;
@@ -590,7 +629,7 @@ static void test_bonus_changes(void) {
     for (int x = 0; x < BW; x++) { windows += g.wall[x] == W_WINDOW; doors += g.wall[x] == W_DOOR; }
     CHECK(windows == 0 && doors == 1, "start: one door, no windows");
 
-    // Piercing Shots: an Archer Cat hits every mouse in its lane; a Gun Cat still hits one.
+    // Piercing Shots is retired: an Archer Cat hits one mouse even with the perk set by an old save.
     for (int pierce = 0; pierce < 2; pierce++) {
         game_new(&g, 77);
         for (int y = 0; y < BH; y++) for (int x = 0; x < BW; x++) { g.board[y][x].tier = 0; g.board[y][x].kind = K_CACHE; g.cooldown[y][x] = 0; }
@@ -605,18 +644,19 @@ static void test_bonus_changes(void) {
         g.enemies[g.nEnemies++] = (Enemy){2 * Q16 + Q16 / 2, hp, hp, 804, E_GRUNT, 5, 0, 0};   // row 2
         game_step_night(&g, &cl);
         int lane = hits_on(&g, 801) + hits_on(&g, 802), row = hits_on(&g, 803) + hits_on(&g, 804);
-        CHECK(lane == (pierce ? 2 : 1), pierce ? "piercing archer hits the whole lane" : "archer hits one mouse");
+        CHECK(lane == 1, pierce ? "old piercing perk has no effect" : "archer hits one mouse");
         CHECK(row == 1, "gun cat hits one mouse, piercing or not");
     }
 
     // Offers: Deep Pockets at 8/10/12 %, icebergs at levels I-III.
-    int pctSeen[13] = {0}, iceSeen[4] = {0}, badPct = 0, badIce = 0;
+    int pctSeen[13] = {0}, iceSeen[4] = {0}, badPct = 0, badIce = 0, pierceOffered = 0;
     for (int k = 0; k < 3000; k++) {
         game_new(&g, 5000u + k);
         g.day = WEEK; g.phase = PH_NIGHT; g.nPlan = 0; g.nextSpawn = 0; g.nEnemies = 0;
         game_step_night(&g, &cl);
         for (int i = 0; i < g.nOffered; i++) {
             Offer o = g.offered[i];
+            pierceOffered += o.perk == P_PIERCING;
             if (o.perk == P_RICH_CACHES) { if (o.tier == 8 || o.tier == 10 || o.tier == 12) pctSeen[o.tier]++; else badPct++; }
             if (o.perk == P_PLACE && o.kind == K_ICEBERG) { if (o.tier >= 1 && o.tier <= 3) iceSeen[o.tier]++; else badIce++; }
         }
@@ -628,6 +668,7 @@ static void test_bonus_changes(void) {
             break;
         }
     }
+    CHECK(pierceOffered == 0, "Piercing Shots is never offered");
     CHECK(!badPct && pctSeen[8] && pctSeen[10] && pctSeen[12], "Deep Pockets offers 8, 10 and 12 %");
     CHECK(!badIce && iceSeen[1] && iceSeen[2] && iceSeen[3], "iceberg rewards come at levels I, II and III");
 
@@ -749,6 +790,8 @@ int main(void) {
     test_toss_from_edges();
     test_icebergs();
     test_bonus_changes();
+    test_burst_on_full_field();
+    test_night_over_on_full_log();
     test_new_events_and_deep_water();
     int days[40], sum = 0;
     for (int i = 0; i < 40; i++) { days[i] = greedy_bot((uint32_t)(i + 1) * 7919u); sum += days[i]; }

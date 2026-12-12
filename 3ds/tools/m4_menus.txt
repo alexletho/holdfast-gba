@@ -1,0 +1,33 @@
+# Milestone 4 menus: the title (no run, then with a run to Continue), How to Play (title and pause), the pause menu, the reward
+# choice, placing a reward, game over, and the gallery. Each shot is both screens. Run it with --fresh (no save: New Game is
+# then the selected title item):
+#   EMU_WAIT_TENTHS=1500 3ds/tools/emu_run.sh --fresh 3ds/tools/m4_menus.txt .superpowers/sdd/2026-12-06-3ds-milestone-4-menus-audio/task-7-emu/<before|after>
+w30 shot:title_new
+D w4 shot:title_tips_sel
+L w4 shot:title_help_sel
+A w10 shot:help_0 R w4 shot:help_1 R w4 R w4 R w4 R w4 R w4 R w4 R w4 shot:help_last
+B w6 shot:title_back
+U w4
+A w45
+A R w40 A D w40 A L w40
+w10 shot:day
+S w10 shot:pause
+RT w10 shot:pause_help
+B w6 shot:pause_again
+LT w6 shot:pause_music_off
+LT w6 A w6
+set:reward w10 shot:perk_0
+D w4 shot:perk_1
+D w4 shot:perk_2
+A w20 A w20 A w20
+set:place w20 shot:place
+R w4 D w4 shot:place_moved
+set:place=ice w20 shot:place_ice
+set:over w30 shot:over
+A w20 shot:title_after_over
+A w45
+S w10 B w20 shot:title_continue
+E w10 shot:gallery_0
+R w4 R w4 R w4 R w4 R w4 R w4 R w4 w10 shot:gallery_fx
+B w10
+quit

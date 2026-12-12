@@ -1,0 +1,30 @@
+# Milestone 2, Task 9: the cats glance, flinch and cheer. Not yet run (emulator was unavailable when written).
+#   3ds/tools/emu_run.sh --fresh 3ds/tools/reactions.txt build/3ds_reactions
+# Night 1: a full row of cats, mice march up and bite the wall (base hits): every cat squashes and shuts its eyes for
+# 8 frames. Night 2: no mice at all -> dawn with no damage: every cat hops twice, eyes shut, each starting a few
+# frames apart. The frame-by-frame shots are 2 frames apart so one 8-frame flinch and the first hop are caught.
+w30 A w45
+set:mixed
+RT w4 RT w2 set:mice
+A A w20 shot:night_look
+w30 shot:night_mid
+# Mice reach the wall: keep shooting until the hits land (flinch = squashed cats, eyes shut).
+w6 shot:hit_a
+w2 shot:hit_b
+w2 shot:hit_c
+w2 shot:hit_d
+w40 shot:hit_e
+w60 shot:hit_f
+# Let the night run on to dawn, a night with damage: no cheer.
+set:endnight w10 shot:dawn_hurt
+w60 shot:dawn_hurt_after
+# Night 2, nothing touches the wall: dawn cheers.
+RT w4 RT w2 set:endnight
+w3 shot:cheer_a
+w3 shot:cheer_b
+w3 shot:cheer_c
+w3 shot:cheer_d
+w3 shot:cheer_e
+w10 shot:cheer_f
+w30 shot:cheer_done
+quit

@@ -14,3 +14,16 @@
 /music_preview/
 /screenshots/
 .DS_Store
+
+# 3DS build
+/3ds/build/
+/3ds/build-script/
+/3ds/*.3dsx
+/3ds/*.smdh
+/3ds/*.elf
+/3ds/*.cia
+/3ds/build-cia/
+/3ds/build-cia-test/
+/3ds/romfs/gfx/
+/3ds/cia/*.wav
+/.superpowers/

@@ -5,6 +5,7 @@
 // Usage: host_run <outdir> <script tokens...>
 //   wN = wait N frames, A B U D L R = keys, S = START, E = SELECT, RT/LT = shoulder buttons,
 //   shot:NAME = save <outdir>/NAME.ppm, +B / -B = hold / release B
+// Build: cc -O1 -DHOST_CHECK -w -I source tests/host_run.c source/game.c source/assets.c source/sfx.c source/music.c source/texts.c tests/scenarios.c -o build/host_run
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -15,6 +16,7 @@ uint8_t host_io[0x400], host_pal[0x400], host_vram[0x18000], host_oam[0x400], ho
 #define main gba_main
 #include "../source/main.c"
 #undef main
+#include "scenarios.h"
 
 static char **script;
 static int scriptLen, scriptPos, waitFrames, releaseNext;
@@ -125,7 +127,7 @@ void host_vsync(void) {
             if (!strcmp(t, "-B")) { heldKeys &= (u16)~KEY_B; continue; }
             if (!strncmp(t, "shot:", 5)) { render(t + 5); continue; }
             // Test-only state tweaks.
-            if (!strncmp(t, "set:hearts=", 11)) { g.hearts = (int16_t)atoi(t + 11); panelDirty = true; continue; }
+            if (!strncmp(t, "set:hearts=", 11)) { scen_hearts(&g, atoi(t + 11)); panelDirty = true; continue; }
             if (!strncmp(t, "set:ice=", 8)) {   // set:ice=X,LEVEL (level 0 = clear)
                 int ix = t[8] - '0', lv = t[10] - '0';
                 g.water[ix] = lv ? (Tile){(uint16_t)(31000 + ix), K_ICEBERG, (uint8_t)lv} : (Tile){0, 0, 0};
@@ -149,35 +151,16 @@ void host_vsync(void) {
                 g.offered[2] = (Offer){P_HEARTS, 0, 7};
                 g.nOffered = 3; perkDrawn = false; continue;
             }
-            if (!strcmp(t, "set:boss")) {   // the Rat King half-way up column 3 (needs night), day 14 health
-                g.nEnemies = 0; g.nPlan = 0; g.nextSpawn = 0;
-                g.enemies[g.nEnemies++] = (Enemy){(int32_t)(3.5 * 65536), 42 * 256, 42 * 256, 950, E_BOSS, 3, 0, 0};
-                panelDirty = true; continue;
-            }
+            if (!strcmp(t, "set:boss")) { scen_boss(&g); panelDirty = true; continue; }   // needs night
             if (!strncmp(t, "set:lane=", 9)) { g.bossLane = (uint8_t)atoi(t + 9); panelDirty = true; continue; }
             if (!strcmp(t, "set:quake")) { quake = 48; continue; }
-            if (!strcmp(t, "set:endnight")) { g.nPlan = 0; g.nextSpawn = 0; g.nEnemies = 0; continue; }
+            if (!strcmp(t, "set:endnight")) { scen_endnight(&g); continue; }
             if (!strcmp(t, "set:over")) {   // a finished run with some stats
                 g.miceBeaten = 1234; g.kingsBeaten = 3; g.merges = 187; g.bestCombo = 5; g.heartsLost = 23;
                 g.day = 24; g.hearts = 0; g.phase = PH_OVER; continue;
             }
-            if (!strcmp(t, "set:mice")) {   // tough mice in every column, spread over the board and the sea
-                g.nEnemies = 0; g.nPlan = 0; g.nextSpawn = 0;
-                for (int x = 0; x < BW; x++) {
-                    Enemy *e = &g.enemies[g.nEnemies++];
-                    *e = (Enemy){(int32_t)((4.5 + (x % 3) * 1.2) * 65536), 60 * 256, 60 * 256, (uint16_t)(900 + x), (uint8_t)(x % 3), (uint8_t)x, 0, 0};
-                }
-                continue;
-            }
-            if (!strcmp(t, "set:mixed")) {   // one row of each kind of cat, levels I-IV
-                for (int x = 0; x < BW; x++) {
-                    g.board[1][x].kind = K_SENTRY; g.board[1][x].tier = (uint8_t)(1 + x % 4);
-                    g.board[2][x].kind = K_LANCER; g.board[2][x].tier = (uint8_t)(1 + (x + 1) % 4);
-                    g.board[3][x].kind = K_LAUNCHER; g.board[3][x].tier = (uint8_t)(1 + (x + 2) % 4);
-                }
-                g.board[4][1].kind = K_FROST; g.board[4][1].tier = 2; g.board[4][5].kind = K_CACHE; g.board[4][5].tier = 3;
-                sync_display(); continue;
-            }
+            if (!strcmp(t, "set:mice")) { scen_mice(&g); continue; }
+            if (!strcmp(t, "set:mixed")) { scen_mixed(&g); sync_display(); continue; }
             if (!strcmp(t, "set:fortress")) {
                 for (int x = 0; x < BW; x++) {
                     g.board[2][x].kind = K_LANCER; g.board[2][x].tier = (x % 2) ? 2 : 3;

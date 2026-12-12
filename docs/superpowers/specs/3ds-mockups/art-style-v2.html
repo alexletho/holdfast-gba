@@ -1,0 +1,710 @@
+
+<style>
+.scr{position:relative;overflow:hidden;background:#1d1630;border-radius:6px;box-shadow:0 0 0 3px #2a2140,0 6px 18px rgba(0,0,0,.35)}
+.scr.top{width:400px;height:240px}
+.zoom{transform:scale(1.25);transform-origin:top left;width:500px;height:300px}
+.pixel img{image-rendering:pixelated}
+.sideshade{position:absolute;top:0;width:88px;height:240px;background:linear-gradient(90deg,rgba(20,12,36,.55),rgba(20,12,36,.15))}
+.sideshade.l{left:0}.sideshade.r{right:0;transform:scaleX(-1)}
+.lantern{position:absolute;width:12px;height:16px;border-radius:4px;background:#ffcf6b;box-shadow:0 0 14px 6px rgba(255,190,90,.55)}
+.night .lantern{box-shadow:0 0 26px 12px rgba(255,180,80,.7)}
+.nightveil{position:absolute;pointer-events:none;display:none}
+.night .nightveil.board{display:block;left:88px;top:0;width:224px;height:240px;background:rgba(40,50,120,.38)}
+.night .nightveil.all{display:block;inset:0;background:radial-gradient(ellipse at 50% 55%,rgba(0,0,0,0) 40%,rgba(10,8,40,.45) 100%)}
+.trail{position:absolute;height:4px;border-radius:2px;background:linear-gradient(90deg,rgba(255,250,200,0),rgba(255,250,200,.9));transform-origin:left center}
+.trail.gun{background:linear-gradient(90deg,rgba(255,170,60,0),rgba(255,170,60,.95))}
+.burst{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,220,.95),rgba(255,180,80,.5) 40%,rgba(255,120,40,0) 70%)}
+.ring{position:absolute;width:88px;height:88px;border-radius:50%;border:2px solid rgba(255,220,120,.7);box-shadow:0 0 12px rgba(255,200,90,.6), inset 0 0 12px rgba(255,200,90,.4)}
+.firefly{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff6a8;box-shadow:0 0 6px 3px rgba(255,240,140,.7)}
+.sunbeam{position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(255,240,200,.18),rgba(255,240,200,0) 45%)}
+.sel{position:absolute;width:34px;height:34px;border:2px solid #fff;border-radius:6px;box-shadow:0 0 8px 2px rgba(255,255,255,.7)}
+.matchglow{position:absolute;height:32px;border-radius:8px;box-shadow:0 0 0 2px rgba(255,230,120,.9),0 0 14px 4px rgba(255,210,90,.6)}
+.pair{display:flex;gap:16px;flex-wrap:wrap}
+.cap{font-size:12px;opacity:.7;margin:4px 0 0}
+.closeup{display:flex;gap:10px;align-items:end;margin:10px 0 4px;padding:10px;background:#efe6d2;border-radius:8px;width:max-content}
+.closeup img{width:96px;height:96px}
+.closeup.pixel img{image-rendering:pixelated}
+</style>
+
+<h2>3DS art style: which look for the cats?</h2>
+<p class="subtitle">Real Holdfast art rendered at 3DS size (32px cells instead of 24px). The top screen holds only the field: wall, board, shore and sea, with scenery on the sides. Effects shown are a sample of what the 3DS GPU makes easy: glows, light trails, bursts, soft night lighting, fireflies.</p>
+<div class="options">
+
+<div class="option" data-choice="a" onclick="toggleSelect(this)" style="display:block">
+  <div style="display:flex;gap:10px;align-items:baseline"><div class="letter">A</div><h3 style="margin:0">Crisp pixel art, more detail</h3></div>
+  <p>Same pixel-art look as the GBA version with hard edges and an ink outline, but bigger and in full color (no 256-color limit). Effects are added on top.</p>
+  <div class="pair">
+    <div><div class="zoom"><div class="scr top pixel">
+<img src="pixel_stone.png" style="position:absolute;left:0px;top:0px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:0px;top:32px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:0px;top:64px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:0px;top:96px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:0px;top:128px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:0px;top:160px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:0px;top:192px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:0px;top:224px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:32px;top:0px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:32px;top:32px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:32px;top:64px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:32px;top:96px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:32px;top:128px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:32px;top:160px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:32px;top:192px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:32px;top:224px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:64px;top:0px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:64px;top:32px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:64px;top:64px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:64px;top:96px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:64px;top:128px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:64px;top:160px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:64px;top:192px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:64px;top:224px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:312px;top:0px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:312px;top:32px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:312px;top:64px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:312px;top:96px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:312px;top:128px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:312px;top:160px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:312px;top:192px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:312px;top:224px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:344px;top:0px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:344px;top:32px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:344px;top:64px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:344px;top:96px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:344px;top:128px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:344px;top:160px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:344px;top:192px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:344px;top:224px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:376px;top:0px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:376px;top:32px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:376px;top:64px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:376px;top:96px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:376px;top:128px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:376px;top:160px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:376px;top:192px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:376px;top:224px;width:32px;height:32px;">
+<div class="sideshade l"></div><div class="sideshade r"></div>
+<div class="lantern" style="left:34px;top:70px"></div>
+<div class="lantern" style="left:354px;top:70px"></div>
+<img src="pixel_rug0.png" style="position:absolute;left:88px;top:22px;width:32px;height:32px;">
+<img src="pixel_rug1.png" style="position:absolute;left:120px;top:22px;width:32px;height:32px;">
+<img src="pixel_rug0.png" style="position:absolute;left:152px;top:22px;width:32px;height:32px;">
+<img src="pixel_rug1.png" style="position:absolute;left:184px;top:22px;width:32px;height:32px;">
+<img src="pixel_rug0.png" style="position:absolute;left:216px;top:22px;width:32px;height:32px;">
+<img src="pixel_rug1.png" style="position:absolute;left:248px;top:22px;width:32px;height:32px;">
+<img src="pixel_rug0.png" style="position:absolute;left:280px;top:22px;width:32px;height:32px;">
+<img src="pixel_rug1.png" style="position:absolute;left:88px;top:54px;width:32px;height:32px;">
+<img src="pixel_rug0.png" style="position:absolute;left:120px;top:54px;width:32px;height:32px;">
+<img src="pixel_rug1.png" style="position:absolute;left:152px;top:54px;width:32px;height:32px;">
+<img src="pixel_rug0.png" style="position:absolute;left:184px;top:54px;width:32px;height:32px;">
+<img src="pixel_rug1.png" style="position:absolute;left:216px;top:54px;width:32px;height:32px;">
+<img src="pixel_rug0.png" style="position:absolute;left:248px;top:54px;width:32px;height:32px;">
+<img src="pixel_rug1.png" style="position:absolute;left:280px;top:54px;width:32px;height:32px;">
+<img src="pixel_rug0.png" style="position:absolute;left:88px;top:86px;width:32px;height:32px;">
+<img src="pixel_rug1.png" style="position:absolute;left:120px;top:86px;width:32px;height:32px;">
+<img src="pixel_rug0.png" style="position:absolute;left:152px;top:86px;width:32px;height:32px;">
+<img src="pixel_rug1.png" style="position:absolute;left:184px;top:86px;width:32px;height:32px;">
+<img src="pixel_rug0.png" style="position:absolute;left:216px;top:86px;width:32px;height:32px;">
+<img src="pixel_rug1.png" style="position:absolute;left:248px;top:86px;width:32px;height:32px;">
+<img src="pixel_rug0.png" style="position:absolute;left:280px;top:86px;width:32px;height:32px;">
+<img src="pixel_rug1.png" style="position:absolute;left:88px;top:118px;width:32px;height:32px;">
+<img src="pixel_rug0.png" style="position:absolute;left:120px;top:118px;width:32px;height:32px;">
+<img src="pixel_rug1.png" style="position:absolute;left:152px;top:118px;width:32px;height:32px;">
+<img src="pixel_rug0.png" style="position:absolute;left:184px;top:118px;width:32px;height:32px;">
+<img src="pixel_rug1.png" style="position:absolute;left:216px;top:118px;width:32px;height:32px;">
+<img src="pixel_rug0.png" style="position:absolute;left:248px;top:118px;width:32px;height:32px;">
+<img src="pixel_rug1.png" style="position:absolute;left:280px;top:118px;width:32px;height:32px;">
+<img src="pixel_rug0.png" style="position:absolute;left:88px;top:150px;width:32px;height:32px;">
+<img src="pixel_rug1.png" style="position:absolute;left:120px;top:150px;width:32px;height:32px;">
+<img src="pixel_rug0.png" style="position:absolute;left:152px;top:150px;width:32px;height:32px;">
+<img src="pixel_rug1.png" style="position:absolute;left:184px;top:150px;width:32px;height:32px;">
+<img src="pixel_rug0.png" style="position:absolute;left:216px;top:150px;width:32px;height:32px;">
+<img src="pixel_rug1.png" style="position:absolute;left:248px;top:150px;width:32px;height:32px;">
+<img src="pixel_rug0.png" style="position:absolute;left:280px;top:150px;width:32px;height:32px;">
+<div class="nightveil board"></div>
+<img src="pixel_raw4.png" style="position:absolute;left:88px;top:22px;width:32px;height:32px;">
+<img src="pixel_raw0.png" style="position:absolute;left:120px;top:22px;width:32px;height:32px;">
+<img src="pixel_raw1.png" style="position:absolute;left:152px;top:22px;width:32px;height:32px;">
+<img src="pixel_raw0.png" style="position:absolute;left:184px;top:22px;width:32px;height:32px;">
+<img src="pixel_raw4.png" style="position:absolute;left:216px;top:22px;width:32px;height:32px;">
+<img src="pixel_raw1.png" style="position:absolute;left:248px;top:22px;width:32px;height:32px;">
+<img src="pixel_raw2.png" style="position:absolute;left:280px;top:22px;width:32px;height:32px;">
+<img src="pixel_cat0_2.png" style="position:absolute;left:88px;top:54px;width:32px;height:32px;">
+<img src="pixel_cat0_1.png" style="position:absolute;left:120px;top:54px;width:32px;height:32px;">
+<img src="pixel_cat1_3.png" style="position:absolute;left:152px;top:54px;width:32px;height:32px;">
+<img src="pixel_raw0.png" style="position:absolute;left:184px;top:54px;width:32px;height:32px;">
+<img src="pixel_cat0_3.png" style="position:absolute;left:216px;top:54px;width:32px;height:32px;">
+<img src="pixel_raw3.png" style="position:absolute;left:248px;top:54px;width:32px;height:32px;">
+<img src="pixel_cat0_1.png" style="position:absolute;left:280px;top:54px;width:32px;height:32px;">
+<img src="pixel_cat2_2.png" style="position:absolute;left:88px;top:86px;width:32px;height:32px;">
+<img src="pixel_cat2_3.png" style="position:absolute;left:120px;top:86px;width:32px;height:32px;">
+<img src="pixel_cat2_1.png" style="position:absolute;left:152px;top:86px;width:32px;height:32px;">
+<img src="pixel_cat2_4.png" style="position:absolute;left:184px;top:86px;width:32px;height:32px;">
+<img src="pixel_cat2_2.png" style="position:absolute;left:216px;top:86px;width:32px;height:32px;">
+<img src="pixel_cat2_1.png" style="position:absolute;left:248px;top:86px;width:32px;height:32px;">
+<img src="pixel_cat2_2.png" style="position:absolute;left:280px;top:86px;width:32px;height:32px;">
+<img src="pixel_cat1_1.png" style="position:absolute;left:88px;top:118px;width:32px;height:32px;">
+<img src="pixel_cat1_2.png" style="position:absolute;left:120px;top:118px;width:32px;height:32px;">
+<img src="pixel_raw1.png" style="position:absolute;left:152px;top:118px;width:32px;height:32px;">
+<img src="pixel_cat1_4.png" style="position:absolute;left:184px;top:118px;width:32px;height:32px;">
+<img src="pixel_cat1_2.png" style="position:absolute;left:216px;top:118px;width:32px;height:32px;">
+<img src="pixel_cat3_2.png" style="position:absolute;left:248px;top:118px;width:32px;height:32px;">
+<img src="pixel_cat1_1.png" style="position:absolute;left:280px;top:118px;width:32px;height:32px;">
+<img src="pixel_raw1.png" style="position:absolute;left:88px;top:150px;width:32px;height:32px;">
+<img src="pixel_cat4_1.png" style="position:absolute;left:120px;top:150px;width:32px;height:32px;">
+<img src="pixel_raw0.png" style="position:absolute;left:152px;top:150px;width:32px;height:32px;">
+<img src="pixel_cat3_1.png" style="position:absolute;left:184px;top:150px;width:32px;height:32px;">
+<img src="pixel_raw2.png" style="position:absolute;left:216px;top:150px;width:32px;height:32px;">
+<img src="pixel_raw4.png" style="position:absolute;left:248px;top:150px;width:32px;height:32px;">
+<img src="pixel_cat3_3.png" style="position:absolute;left:280px;top:150px;width:32px;height:32px;">
+<img src="pixel_wall0.png" style="position:absolute;left:88px;top:0px;width:32px;height:22px;">
+<img src="pixel_wall0.png" style="position:absolute;left:120px;top:0px;width:32px;height:22px;">
+<img src="pixel_wall0.png" style="position:absolute;left:152px;top:0px;width:32px;height:22px;">
+<img src="pixel_wall2.png" style="position:absolute;left:184px;top:0px;width:32px;height:22px;">
+<img src="pixel_wall0.png" style="position:absolute;left:216px;top:0px;width:32px;height:22px;">
+<img src="pixel_wall0.png" style="position:absolute;left:248px;top:0px;width:32px;height:22px;">
+<img src="pixel_wall0.png" style="position:absolute;left:280px;top:0px;width:32px;height:22px;">
+<img src="pixel_shore.png" style="position:absolute;left:88px;top:182px;width:32px;height:22px;">
+<img src="pixel_shore.png" style="position:absolute;left:120px;top:182px;width:32px;height:22px;">
+<img src="pixel_shore.png" style="position:absolute;left:152px;top:182px;width:32px;height:22px;">
+<img src="pixel_shore.png" style="position:absolute;left:184px;top:182px;width:32px;height:22px;">
+<img src="pixel_shore.png" style="position:absolute;left:216px;top:182px;width:32px;height:22px;">
+<img src="pixel_shore.png" style="position:absolute;left:248px;top:182px;width:32px;height:22px;">
+<img src="pixel_shore.png" style="position:absolute;left:280px;top:182px;width:32px;height:22px;">
+<img src="pixel_sea0.png" style="position:absolute;left:-8px;top:204px;width:32px;height:32px;">
+<img src="pixel_sea0.png" style="position:absolute;left:24px;top:204px;width:32px;height:32px;">
+<img src="pixel_sea0.png" style="position:absolute;left:56px;top:204px;width:32px;height:32px;">
+<img src="pixel_sea0.png" style="position:absolute;left:88px;top:204px;width:32px;height:32px;">
+<img src="pixel_sea0.png" style="position:absolute;left:120px;top:204px;width:32px;height:32px;">
+<img src="pixel_sea0.png" style="position:absolute;left:152px;top:204px;width:32px;height:32px;">
+<img src="pixel_sea0.png" style="position:absolute;left:184px;top:204px;width:32px;height:32px;">
+<img src="pixel_sea0.png" style="position:absolute;left:216px;top:204px;width:32px;height:32px;">
+<img src="pixel_sea0.png" style="position:absolute;left:248px;top:204px;width:32px;height:32px;">
+<img src="pixel_sea0.png" style="position:absolute;left:280px;top:204px;width:32px;height:32px;">
+<img src="pixel_sea0.png" style="position:absolute;left:312px;top:204px;width:32px;height:32px;">
+<img src="pixel_sea0.png" style="position:absolute;left:344px;top:204px;width:32px;height:32px;">
+<img src="pixel_sea0.png" style="position:absolute;left:376px;top:204px;width:32px;height:32px;">
+<img src="pixel_berg3.png" style="position:absolute;left:184px;top:196px;width:32px;height:32px;">
+<div class="sunbeam"></div>
+<div class="sel" style="left:182px;top:116px"></div>
+<div class="matchglow" style="left:88px;top:86px;width:224px"></div>
+</div></div><p class="cap">Top screen, day (shown 1.25x)</p></div>
+    <div><div class="zoom"><div class="scr top pixel night">
+<img src="pixel_stone.png" style="position:absolute;left:0px;top:0px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:0px;top:32px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:0px;top:64px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:0px;top:96px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:0px;top:128px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:0px;top:160px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:0px;top:192px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:0px;top:224px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:32px;top:0px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:32px;top:32px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:32px;top:64px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:32px;top:96px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:32px;top:128px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:32px;top:160px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:32px;top:192px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:32px;top:224px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:64px;top:0px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:64px;top:32px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:64px;top:64px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:64px;top:96px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:64px;top:128px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:64px;top:160px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:64px;top:192px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:64px;top:224px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:312px;top:0px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:312px;top:32px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:312px;top:64px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:312px;top:96px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:312px;top:128px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:312px;top:160px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:312px;top:192px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:312px;top:224px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:344px;top:0px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:344px;top:32px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:344px;top:64px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:344px;top:96px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:344px;top:128px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:344px;top:160px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:344px;top:192px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:344px;top:224px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:376px;top:0px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:376px;top:32px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:376px;top:64px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:376px;top:96px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:376px;top:128px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:376px;top:160px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:376px;top:192px;width:32px;height:32px;">
+<img src="pixel_stone.png" style="position:absolute;left:376px;top:224px;width:32px;height:32px;">
+<div class="sideshade l"></div><div class="sideshade r"></div>
+<div class="lantern" style="left:34px;top:70px"></div>
+<div class="lantern" style="left:354px;top:70px"></div>
+<img src="pixel_rug0.png" style="position:absolute;left:88px;top:22px;width:32px;height:32px;">
+<img src="pixel_rug1.png" style="position:absolute;left:120px;top:22px;width:32px;height:32px;">
+<img src="pixel_rug0.png" style="position:absolute;left:152px;top:22px;width:32px;height:32px;">
+<img src="pixel_rug1.png" style="position:absolute;left:184px;top:22px;width:32px;height:32px;">
+<img src="pixel_rug0.png" style="position:absolute;left:216px;top:22px;width:32px;height:32px;">
+<img src="pixel_rug1.png" style="position:absolute;left:248px;top:22px;width:32px;height:32px;">
+<img src="pixel_rug0.png" style="position:absolute;left:280px;top:22px;width:32px;height:32px;">
+<img src="pixel_rug1.png" style="position:absolute;left:88px;top:54px;width:32px;height:32px;">
+<img src="pixel_rug0.png" style="position:absolute;left:120px;top:54px;width:32px;height:32px;">
+<img src="pixel_rug1.png" style="position:absolute;left:152px;top:54px;width:32px;height:32px;">
+<img src="pixel_rug0.png" style="position:absolute;left:184px;top:54px;width:32px;height:32px;">
+<img src="pixel_rug1.png" style="position:absolute;left:216px;top:54px;width:32px;height:32px;">
+<img src="pixel_rug0.png" style="position:absolute;left:248px;top:54px;width:32px;height:32px;">
+<img src="pixel_rug1.png" style="position:absolute;left:280px;top:54px;width:32px;height:32px;">
+<img src="pixel_rug0.png" style="position:absolute;left:88px;top:86px;width:32px;height:32px;">
+<img src="pixel_rug1.png" style="position:absolute;left:120px;top:86px;width:32px;height:32px;">
+<img src="pixel_rug0.png" style="position:absolute;left:152px;top:86px;width:32px;height:32px;">
+<img src="pixel_rug1.png" style="position:absolute;left:184px;top:86px;width:32px;height:32px;">
+<img src="pixel_rug0.png" style="position:absolute;left:216px;top:86px;width:32px;height:32px;">
+<img src="pixel_rug1.png" style="position:absolute;left:248px;top:86px;width:32px;height:32px;">
+<img src="pixel_rug0.png" style="position:absolute;left:280px;top:86px;width:32px;height:32px;">
+<img src="pixel_rug1.png" style="position:absolute;left:88px;top:118px;width:32px;height:32px;">
+<img src="pixel_rug0.png" style="position:absolute;left:120px;top:118px;width:32px;height:32px;">
+<img src="pixel_rug1.png" style="position:absolute;left:152px;top:118px;width:32px;height:32px;">
+<img src="pixel_rug0.png" style="position:absolute;left:184px;top:118px;width:32px;height:32px;">
+<img src="pixel_rug1.png" style="position:absolute;left:216px;top:118px;width:32px;height:32px;">
+<img src="pixel_rug0.png" style="position:absolute;left:248px;top:118px;width:32px;height:32px;">
+<img src="pixel_rug1.png" style="position:absolute;left:280px;top:118px;width:32px;height:32px;">
+<img src="pixel_rug0.png" style="position:absolute;left:88px;top:150px;width:32px;height:32px;">
+<img src="pixel_rug1.png" style="position:absolute;left:120px;top:150px;width:32px;height:32px;">
+<img src="pixel_rug0.png" style="position:absolute;left:152px;top:150px;width:32px;height:32px;">
+<img src="pixel_rug1.png" style="position:absolute;left:184px;top:150px;width:32px;height:32px;">
+<img src="pixel_rug0.png" style="position:absolute;left:216px;top:150px;width:32px;height:32px;">
+<img src="pixel_rug1.png" style="position:absolute;left:248px;top:150px;width:32px;height:32px;">
+<img src="pixel_rug0.png" style="position:absolute;left:280px;top:150px;width:32px;height:32px;">
+<div class="nightveil board"></div>
+<img src="pixel_raw4.png" style="position:absolute;left:88px;top:22px;width:32px;height:32px;">
+<img src="pixel_raw0.png" style="position:absolute;left:120px;top:22px;width:32px;height:32px;">
+<img src="pixel_raw1.png" style="position:absolute;left:152px;top:22px;width:32px;height:32px;">
+<img src="pixel_raw0.png" style="position:absolute;left:184px;top:22px;width:32px;height:32px;">
+<img src="pixel_raw4.png" style="position:absolute;left:216px;top:22px;width:32px;height:32px;">
+<img src="pixel_raw1.png" style="position:absolute;left:248px;top:22px;width:32px;height:32px;">
+<img src="pixel_raw2.png" style="position:absolute;left:280px;top:22px;width:32px;height:32px;">
+<img src="pixel_cat0_2.png" style="position:absolute;left:88px;top:54px;width:32px;height:32px;filter:brightness(0.92);">
+<img src="pixel_cat0_1.png" style="position:absolute;left:120px;top:54px;width:32px;height:32px;filter:brightness(0.92);">
+<img src="pixel_cat1_3.png" style="position:absolute;left:152px;top:54px;width:32px;height:32px;filter:drop-shadow(0 0 5px #ffd27a) brightness(1.25);">
+<img src="pixel_raw0.png" style="position:absolute;left:184px;top:54px;width:32px;height:32px;">
+<img src="pixel_cat0_3.png" style="position:absolute;left:216px;top:54px;width:32px;height:32px;filter:brightness(0.92);">
+<img src="pixel_raw3.png" style="position:absolute;left:248px;top:54px;width:32px;height:32px;">
+<img src="pixel_cat0_1.png" style="position:absolute;left:280px;top:54px;width:32px;height:32px;filter:brightness(0.92);">
+<img src="pixel_cat2_2.png" style="position:absolute;left:88px;top:86px;width:32px;height:32px;filter:brightness(0.92);">
+<img src="pixel_cat2_3.png" style="position:absolute;left:120px;top:86px;width:32px;height:32px;filter:brightness(0.92);">
+<img src="pixel_cat2_1.png" style="position:absolute;left:152px;top:86px;width:32px;height:32px;filter:brightness(0.92);">
+<img src="pixel_cat2_4.png" style="position:absolute;left:184px;top:86px;width:32px;height:32px;filter:drop-shadow(0 0 5px #ffd27a) brightness(1.25);">
+<img src="pixel_cat2_2.png" style="position:absolute;left:216px;top:86px;width:32px;height:32px;filter:brightness(0.92);">
+<img src="pixel_cat2_1.png" style="position:absolute;left:248px;top:86px;width:32px;height:32px;filter:brightness(0.92);">
+<img src="pixel_cat2_2.png" style="position:absolute;left:280px;top:86px;width:32px;height:32px;filter:brightness(0.92);">
+<img src="pixel_cat1_1.png" style="position:absolute;left:88px;top:118px;width:32px;height:32px;filter:brightness(0.92);">
+<img src="pixel_cat1_2.png" style="position:absolute;left:120px;top:118px;width:32px;height:32px;filter:drop-shadow(0 0 5px #ffd27a) brightness(1.25);">
+<img src="pixel_raw1.png" style="position:absolute;left:152px;top:118px;width:32px;height:32px;">
+<img src="pixel_cat1_4.png" style="position:absolute;left:184px;top:118px;width:32px;height:32px;filter:drop-shadow(0 0 5px #ffd27a) brightness(1.25);">
+<img src="pixel_cat1_2.png" style="position:absolute;left:216px;top:118px;width:32px;height:32px;filter:brightness(0.92);">
+<img src="pixel_cat3_2.png" style="position:absolute;left:248px;top:118px;width:32px;height:32px;filter:brightness(0.92);">
+<img src="pixel_cat1_1.png" style="position:absolute;left:280px;top:118px;width:32px;height:32px;filter:brightness(0.92);">
+<img src="pixel_raw1.png" style="position:absolute;left:88px;top:150px;width:32px;height:32px;">
+<img src="pixel_cat4_1.png" style="position:absolute;left:120px;top:150px;width:32px;height:32px;filter:brightness(0.92);">
+<img src="pixel_raw0.png" style="position:absolute;left:152px;top:150px;width:32px;height:32px;">
+<img src="pixel_cat3_1.png" style="position:absolute;left:184px;top:150px;width:32px;height:32px;filter:brightness(0.92);">
+<img src="pixel_raw2.png" style="position:absolute;left:216px;top:150px;width:32px;height:32px;">
+<img src="pixel_raw4.png" style="position:absolute;left:248px;top:150px;width:32px;height:32px;">
+<img src="pixel_cat3_3.png" style="position:absolute;left:280px;top:150px;width:32px;height:32px;filter:brightness(0.92);">
+<img src="pixel_wall0.png" style="position:absolute;left:88px;top:0px;width:32px;height:22px;">
+<img src="pixel_wall0.png" style="position:absolute;left:120px;top:0px;width:32px;height:22px;">
+<img src="pixel_wall0.png" style="position:absolute;left:152px;top:0px;width:32px;height:22px;">
+<img src="pixel_wall2.png" style="position:absolute;left:184px;top:0px;width:32px;height:22px;">
+<img src="pixel_wall0.png" style="position:absolute;left:216px;top:0px;width:32px;height:22px;">
+<img src="pixel_wall0.png" style="position:absolute;left:248px;top:0px;width:32px;height:22px;">
+<img src="pixel_wall0.png" style="position:absolute;left:280px;top:0px;width:32px;height:22px;">
+<img src="pixel_shore.png" style="position:absolute;left:88px;top:182px;width:32px;height:22px;">
+<img src="pixel_shore.png" style="position:absolute;left:120px;top:182px;width:32px;height:22px;">
+<img src="pixel_shore.png" style="position:absolute;left:152px;top:182px;width:32px;height:22px;">
+<img src="pixel_shore.png" style="position:absolute;left:184px;top:182px;width:32px;height:22px;">
+<img src="pixel_shore.png" style="position:absolute;left:216px;top:182px;width:32px;height:22px;">
+<img src="pixel_shore.png" style="position:absolute;left:248px;top:182px;width:32px;height:22px;">
+<img src="pixel_shore.png" style="position:absolute;left:280px;top:182px;width:32px;height:22px;">
+<img src="pixel_sea1.png" style="position:absolute;left:-8px;top:204px;width:32px;height:32px;">
+<img src="pixel_sea1.png" style="position:absolute;left:24px;top:204px;width:32px;height:32px;">
+<img src="pixel_sea1.png" style="position:absolute;left:56px;top:204px;width:32px;height:32px;">
+<img src="pixel_sea1.png" style="position:absolute;left:88px;top:204px;width:32px;height:32px;">
+<img src="pixel_sea1.png" style="position:absolute;left:120px;top:204px;width:32px;height:32px;">
+<img src="pixel_sea1.png" style="position:absolute;left:152px;top:204px;width:32px;height:32px;">
+<img src="pixel_sea1.png" style="position:absolute;left:184px;top:204px;width:32px;height:32px;">
+<img src="pixel_sea1.png" style="position:absolute;left:216px;top:204px;width:32px;height:32px;">
+<img src="pixel_sea1.png" style="position:absolute;left:248px;top:204px;width:32px;height:32px;">
+<img src="pixel_sea1.png" style="position:absolute;left:280px;top:204px;width:32px;height:32px;">
+<img src="pixel_sea1.png" style="position:absolute;left:312px;top:204px;width:32px;height:32px;">
+<img src="pixel_sea1.png" style="position:absolute;left:344px;top:204px;width:32px;height:32px;">
+<img src="pixel_sea1.png" style="position:absolute;left:376px;top:204px;width:32px;height:32px;">
+<img src="pixel_berg3.png" style="position:absolute;left:184px;top:196px;width:32px;height:32px;">
+<div class="nightveil all"></div>
+<img src="pixel_mouse0.png" style="position:absolute;left:116px;top:196px;width:40px;height:40px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.6));">
+<img src="pixel_mouse2.png" style="position:absolute;left:212px;top:150px;width:40px;height:40px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.6));">
+<img src="pixel_mouse1.png" style="position:absolute;left:276px;top:205px;width:40px;height:40px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.6));">
+<img src="pixel_mouse0.png" style="position:absolute;left:148px;top:118px;width:40px;height:40px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.6));">
+<div class="trail" style="left:170px;top:158px;width:60px;transform:rotate(90deg)"></div>
+<img src="pixel_shot2.png" style="position:absolute;left:194px;top:184px;width:12px;height:12px;filter:drop-shadow(0 0 4px #fff7c0);">
+<div class="trail gun" style="left:152px;top:132px;width:70px"></div>
+<img src="pixel_shot1.png" style="position:absolute;left:218px;top:128px;width:12px;height:12px;filter:drop-shadow(0 0 4px #ffb347);">
+<div class="burst" style="left:228px;top:168px"></div>
+<img src="pixel_spark.png" style="position:absolute;left:230px;top:174px;width:12px;height:12px;">
+<img src="pixel_spark.png" style="position:absolute;left:239px;top:168px;width:12px;height:12px;">
+<img src="pixel_spark.png" style="position:absolute;left:222px;top:179px;width:12px;height:12px;">
+<img src="pixel_spark.png" style="position:absolute;left:235px;top:183px;width:12px;height:12px;">
+<div class="ring" style="left:92px;top:26px"></div>
+<img src="pixel_snow.png" style="position:absolute;left:214px;top:160px;width:10px;height:10px;opacity:.85;">
+<img src="pixel_snow.png" style="position:absolute;left:226px;top:172px;width:10px;height:10px;opacity:.85;">
+<img src="pixel_snow.png" style="position:absolute;left:204px;top:176px;width:10px;height:10px;opacity:.85;">
+<img src="pixel_snow.png" style="position:absolute;left:236px;top:156px;width:10px;height:10px;opacity:.85;">
+<div class="firefly" style="left:20px;top:140px"></div>
+<div class="firefly" style="left:60px;top:40px"></div>
+<div class="firefly" style="left:370px;top:120px"></div>
+<div class="firefly" style="left:330px;top:200px"></div>
+<div class="firefly" style="left:30px;top:210px"></div>
+</div></div><p class="cap">Top screen, night: glows, trails, sparks, fireflies</p></div>
+  </div>
+  <div class="closeup pixel"><img src="pixel_cat0_4.png"><img src="pixel_cat1_3.png"><img src="pixel_cat2_4.png"><img src="pixel_cat3_2.png"><img src="pixel_raw0.png"><img src="pixel_mouse0.png"></div><p class="cap">Close-up, 3x</p>
+</div>
+<div class="option" data-choice="b" onclick="toggleSelect(this)" style="display:block">
+  <div style="display:flex;gap:10px;align-items:baseline"><div class="letter">B</div><h3 style="margin:0">Smooth HD</h3></div>
+  <p>The same drawings rendered smooth: soft anti-aliased edges, no pixel outline. Looks closer to a modern mobile game; effects blend in more naturally.</p>
+  <div class="pair">
+    <div><div class="zoom"><div class="scr top smooth">
+<img src="smooth_stone.png" style="position:absolute;left:0px;top:0px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:0px;top:32px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:0px;top:64px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:0px;top:96px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:0px;top:128px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:0px;top:160px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:0px;top:192px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:0px;top:224px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:32px;top:0px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:32px;top:32px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:32px;top:64px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:32px;top:96px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:32px;top:128px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:32px;top:160px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:32px;top:192px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:32px;top:224px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:64px;top:0px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:64px;top:32px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:64px;top:64px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:64px;top:96px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:64px;top:128px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:64px;top:160px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:64px;top:192px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:64px;top:224px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:312px;top:0px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:312px;top:32px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:312px;top:64px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:312px;top:96px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:312px;top:128px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:312px;top:160px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:312px;top:192px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:312px;top:224px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:344px;top:0px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:344px;top:32px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:344px;top:64px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:344px;top:96px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:344px;top:128px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:344px;top:160px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:344px;top:192px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:344px;top:224px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:376px;top:0px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:376px;top:32px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:376px;top:64px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:376px;top:96px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:376px;top:128px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:376px;top:160px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:376px;top:192px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:376px;top:224px;width:32px;height:32px;">
+<div class="sideshade l"></div><div class="sideshade r"></div>
+<div class="lantern" style="left:34px;top:70px"></div>
+<div class="lantern" style="left:354px;top:70px"></div>
+<img src="smooth_rug0.png" style="position:absolute;left:88px;top:22px;width:32px;height:32px;">
+<img src="smooth_rug1.png" style="position:absolute;left:120px;top:22px;width:32px;height:32px;">
+<img src="smooth_rug0.png" style="position:absolute;left:152px;top:22px;width:32px;height:32px;">
+<img src="smooth_rug1.png" style="position:absolute;left:184px;top:22px;width:32px;height:32px;">
+<img src="smooth_rug0.png" style="position:absolute;left:216px;top:22px;width:32px;height:32px;">
+<img src="smooth_rug1.png" style="position:absolute;left:248px;top:22px;width:32px;height:32px;">
+<img src="smooth_rug0.png" style="position:absolute;left:280px;top:22px;width:32px;height:32px;">
+<img src="smooth_rug1.png" style="position:absolute;left:88px;top:54px;width:32px;height:32px;">
+<img src="smooth_rug0.png" style="position:absolute;left:120px;top:54px;width:32px;height:32px;">
+<img src="smooth_rug1.png" style="position:absolute;left:152px;top:54px;width:32px;height:32px;">
+<img src="smooth_rug0.png" style="position:absolute;left:184px;top:54px;width:32px;height:32px;">
+<img src="smooth_rug1.png" style="position:absolute;left:216px;top:54px;width:32px;height:32px;">
+<img src="smooth_rug0.png" style="position:absolute;left:248px;top:54px;width:32px;height:32px;">
+<img src="smooth_rug1.png" style="position:absolute;left:280px;top:54px;width:32px;height:32px;">
+<img src="smooth_rug0.png" style="position:absolute;left:88px;top:86px;width:32px;height:32px;">
+<img src="smooth_rug1.png" style="position:absolute;left:120px;top:86px;width:32px;height:32px;">
+<img src="smooth_rug0.png" style="position:absolute;left:152px;top:86px;width:32px;height:32px;">
+<img src="smooth_rug1.png" style="position:absolute;left:184px;top:86px;width:32px;height:32px;">
+<img src="smooth_rug0.png" style="position:absolute;left:216px;top:86px;width:32px;height:32px;">
+<img src="smooth_rug1.png" style="position:absolute;left:248px;top:86px;width:32px;height:32px;">
+<img src="smooth_rug0.png" style="position:absolute;left:280px;top:86px;width:32px;height:32px;">
+<img src="smooth_rug1.png" style="position:absolute;left:88px;top:118px;width:32px;height:32px;">
+<img src="smooth_rug0.png" style="position:absolute;left:120px;top:118px;width:32px;height:32px;">
+<img src="smooth_rug1.png" style="position:absolute;left:152px;top:118px;width:32px;height:32px;">
+<img src="smooth_rug0.png" style="position:absolute;left:184px;top:118px;width:32px;height:32px;">
+<img src="smooth_rug1.png" style="position:absolute;left:216px;top:118px;width:32px;height:32px;">
+<img src="smooth_rug0.png" style="position:absolute;left:248px;top:118px;width:32px;height:32px;">
+<img src="smooth_rug1.png" style="position:absolute;left:280px;top:118px;width:32px;height:32px;">
+<img src="smooth_rug0.png" style="position:absolute;left:88px;top:150px;width:32px;height:32px;">
+<img src="smooth_rug1.png" style="position:absolute;left:120px;top:150px;width:32px;height:32px;">
+<img src="smooth_rug0.png" style="position:absolute;left:152px;top:150px;width:32px;height:32px;">
+<img src="smooth_rug1.png" style="position:absolute;left:184px;top:150px;width:32px;height:32px;">
+<img src="smooth_rug0.png" style="position:absolute;left:216px;top:150px;width:32px;height:32px;">
+<img src="smooth_rug1.png" style="position:absolute;left:248px;top:150px;width:32px;height:32px;">
+<img src="smooth_rug0.png" style="position:absolute;left:280px;top:150px;width:32px;height:32px;">
+<div class="nightveil board"></div>
+<img src="smooth_raw4.png" style="position:absolute;left:88px;top:22px;width:32px;height:32px;">
+<img src="smooth_raw0.png" style="position:absolute;left:120px;top:22px;width:32px;height:32px;">
+<img src="smooth_raw1.png" style="position:absolute;left:152px;top:22px;width:32px;height:32px;">
+<img src="smooth_raw0.png" style="position:absolute;left:184px;top:22px;width:32px;height:32px;">
+<img src="smooth_raw4.png" style="position:absolute;left:216px;top:22px;width:32px;height:32px;">
+<img src="smooth_raw1.png" style="position:absolute;left:248px;top:22px;width:32px;height:32px;">
+<img src="smooth_raw2.png" style="position:absolute;left:280px;top:22px;width:32px;height:32px;">
+<img src="smooth_cat0_2.png" style="position:absolute;left:88px;top:54px;width:32px;height:32px;">
+<img src="smooth_cat0_1.png" style="position:absolute;left:120px;top:54px;width:32px;height:32px;">
+<img src="smooth_cat1_3.png" style="position:absolute;left:152px;top:54px;width:32px;height:32px;">
+<img src="smooth_raw0.png" style="position:absolute;left:184px;top:54px;width:32px;height:32px;">
+<img src="smooth_cat0_3.png" style="position:absolute;left:216px;top:54px;width:32px;height:32px;">
+<img src="smooth_raw3.png" style="position:absolute;left:248px;top:54px;width:32px;height:32px;">
+<img src="smooth_cat0_1.png" style="position:absolute;left:280px;top:54px;width:32px;height:32px;">
+<img src="smooth_cat2_2.png" style="position:absolute;left:88px;top:86px;width:32px;height:32px;">
+<img src="smooth_cat2_3.png" style="position:absolute;left:120px;top:86px;width:32px;height:32px;">
+<img src="smooth_cat2_1.png" style="position:absolute;left:152px;top:86px;width:32px;height:32px;">
+<img src="smooth_cat2_4.png" style="position:absolute;left:184px;top:86px;width:32px;height:32px;">
+<img src="smooth_cat2_2.png" style="position:absolute;left:216px;top:86px;width:32px;height:32px;">
+<img src="smooth_cat2_1.png" style="position:absolute;left:248px;top:86px;width:32px;height:32px;">
+<img src="smooth_cat2_2.png" style="position:absolute;left:280px;top:86px;width:32px;height:32px;">
+<img src="smooth_cat1_1.png" style="position:absolute;left:88px;top:118px;width:32px;height:32px;">
+<img src="smooth_cat1_2.png" style="position:absolute;left:120px;top:118px;width:32px;height:32px;">
+<img src="smooth_raw1.png" style="position:absolute;left:152px;top:118px;width:32px;height:32px;">
+<img src="smooth_cat1_4.png" style="position:absolute;left:184px;top:118px;width:32px;height:32px;">
+<img src="smooth_cat1_2.png" style="position:absolute;left:216px;top:118px;width:32px;height:32px;">
+<img src="smooth_cat3_2.png" style="position:absolute;left:248px;top:118px;width:32px;height:32px;">
+<img src="smooth_cat1_1.png" style="position:absolute;left:280px;top:118px;width:32px;height:32px;">
+<img src="smooth_raw1.png" style="position:absolute;left:88px;top:150px;width:32px;height:32px;">
+<img src="smooth_cat4_1.png" style="position:absolute;left:120px;top:150px;width:32px;height:32px;">
+<img src="smooth_raw0.png" style="position:absolute;left:152px;top:150px;width:32px;height:32px;">
+<img src="smooth_cat3_1.png" style="position:absolute;left:184px;top:150px;width:32px;height:32px;">
+<img src="smooth_raw2.png" style="position:absolute;left:216px;top:150px;width:32px;height:32px;">
+<img src="smooth_raw4.png" style="position:absolute;left:248px;top:150px;width:32px;height:32px;">
+<img src="smooth_cat3_3.png" style="position:absolute;left:280px;top:150px;width:32px;height:32px;">
+<img src="smooth_wall0.png" style="position:absolute;left:88px;top:0px;width:32px;height:22px;">
+<img src="smooth_wall0.png" style="position:absolute;left:120px;top:0px;width:32px;height:22px;">
+<img src="smooth_wall0.png" style="position:absolute;left:152px;top:0px;width:32px;height:22px;">
+<img src="smooth_wall2.png" style="position:absolute;left:184px;top:0px;width:32px;height:22px;">
+<img src="smooth_wall0.png" style="position:absolute;left:216px;top:0px;width:32px;height:22px;">
+<img src="smooth_wall0.png" style="position:absolute;left:248px;top:0px;width:32px;height:22px;">
+<img src="smooth_wall0.png" style="position:absolute;left:280px;top:0px;width:32px;height:22px;">
+<img src="smooth_shore.png" style="position:absolute;left:88px;top:182px;width:32px;height:22px;">
+<img src="smooth_shore.png" style="position:absolute;left:120px;top:182px;width:32px;height:22px;">
+<img src="smooth_shore.png" style="position:absolute;left:152px;top:182px;width:32px;height:22px;">
+<img src="smooth_shore.png" style="position:absolute;left:184px;top:182px;width:32px;height:22px;">
+<img src="smooth_shore.png" style="position:absolute;left:216px;top:182px;width:32px;height:22px;">
+<img src="smooth_shore.png" style="position:absolute;left:248px;top:182px;width:32px;height:22px;">
+<img src="smooth_shore.png" style="position:absolute;left:280px;top:182px;width:32px;height:22px;">
+<img src="smooth_sea0.png" style="position:absolute;left:-8px;top:204px;width:32px;height:32px;">
+<img src="smooth_sea0.png" style="position:absolute;left:24px;top:204px;width:32px;height:32px;">
+<img src="smooth_sea0.png" style="position:absolute;left:56px;top:204px;width:32px;height:32px;">
+<img src="smooth_sea0.png" style="position:absolute;left:88px;top:204px;width:32px;height:32px;">
+<img src="smooth_sea0.png" style="position:absolute;left:120px;top:204px;width:32px;height:32px;">
+<img src="smooth_sea0.png" style="position:absolute;left:152px;top:204px;width:32px;height:32px;">
+<img src="smooth_sea0.png" style="position:absolute;left:184px;top:204px;width:32px;height:32px;">
+<img src="smooth_sea0.png" style="position:absolute;left:216px;top:204px;width:32px;height:32px;">
+<img src="smooth_sea0.png" style="position:absolute;left:248px;top:204px;width:32px;height:32px;">
+<img src="smooth_sea0.png" style="position:absolute;left:280px;top:204px;width:32px;height:32px;">
+<img src="smooth_sea0.png" style="position:absolute;left:312px;top:204px;width:32px;height:32px;">
+<img src="smooth_sea0.png" style="position:absolute;left:344px;top:204px;width:32px;height:32px;">
+<img src="smooth_sea0.png" style="position:absolute;left:376px;top:204px;width:32px;height:32px;">
+<img src="smooth_berg3.png" style="position:absolute;left:184px;top:196px;width:32px;height:32px;">
+<div class="sunbeam"></div>
+<div class="sel" style="left:182px;top:116px"></div>
+<div class="matchglow" style="left:88px;top:86px;width:224px"></div>
+</div></div><p class="cap">Top screen, day (shown 1.25x)</p></div>
+    <div><div class="zoom"><div class="scr top smooth night">
+<img src="smooth_stone.png" style="position:absolute;left:0px;top:0px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:0px;top:32px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:0px;top:64px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:0px;top:96px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:0px;top:128px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:0px;top:160px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:0px;top:192px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:0px;top:224px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:32px;top:0px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:32px;top:32px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:32px;top:64px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:32px;top:96px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:32px;top:128px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:32px;top:160px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:32px;top:192px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:32px;top:224px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:64px;top:0px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:64px;top:32px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:64px;top:64px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:64px;top:96px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:64px;top:128px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:64px;top:160px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:64px;top:192px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:64px;top:224px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:312px;top:0px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:312px;top:32px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:312px;top:64px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:312px;top:96px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:312px;top:128px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:312px;top:160px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:312px;top:192px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:312px;top:224px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:344px;top:0px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:344px;top:32px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:344px;top:64px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:344px;top:96px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:344px;top:128px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:344px;top:160px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:344px;top:192px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:344px;top:224px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:376px;top:0px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:376px;top:32px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:376px;top:64px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:376px;top:96px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:376px;top:128px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:376px;top:160px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:376px;top:192px;width:32px;height:32px;">
+<img src="smooth_stone.png" style="position:absolute;left:376px;top:224px;width:32px;height:32px;">
+<div class="sideshade l"></div><div class="sideshade r"></div>
+<div class="lantern" style="left:34px;top:70px"></div>
+<div class="lantern" style="left:354px;top:70px"></div>
+<img src="smooth_rug0.png" style="position:absolute;left:88px;top:22px;width:32px;height:32px;">
+<img src="smooth_rug1.png" style="position:absolute;left:120px;top:22px;width:32px;height:32px;">
+<img src="smooth_rug0.png" style="position:absolute;left:152px;top:22px;width:32px;height:32px;">
+<img src="smooth_rug1.png" style="position:absolute;left:184px;top:22px;width:32px;height:32px;">
+<img src="smooth_rug0.png" style="position:absolute;left:216px;top:22px;width:32px;height:32px;">
+<img src="smooth_rug1.png" style="position:absolute;left:248px;top:22px;width:32px;height:32px;">
+<img src="smooth_rug0.png" style="position:absolute;left:280px;top:22px;width:32px;height:32px;">
+<img src="smooth_rug1.png" style="position:absolute;left:88px;top:54px;width:32px;height:32px;">
+<img src="smooth_rug0.png" style="position:absolute;left:120px;top:54px;width:32px;height:32px;">
+<img src="smooth_rug1.png" style="position:absolute;left:152px;top:54px;width:32px;height:32px;">
+<img src="smooth_rug0.png" style="position:absolute;left:184px;top:54px;width:32px;height:32px;">
+<img src="smooth_rug1.png" style="position:absolute;left:216px;top:54px;width:32px;height:32px;">
+<img src="smooth_rug0.png" style="position:absolute;left:248px;top:54px;width:32px;height:32px;">
+<img src="smooth_rug1.png" style="position:absolute;left:280px;top:54px;width:32px;height:32px;">
+<img src="smooth_rug0.png" style="position:absolute;left:88px;top:86px;width:32px;height:32px;">
+<img src="smooth_rug1.png" style="position:absolute;left:120px;top:86px;width:32px;height:32px;">
+<img src="smooth_rug0.png" style="position:absolute;left:152px;top:86px;width:32px;height:32px;">
+<img src="smooth_rug1.png" style="position:absolute;left:184px;top:86px;width:32px;height:32px;">
+<img src="smooth_rug0.png" style="position:absolute;left:216px;top:86px;width:32px;height:32px;">
+<img src="smooth_rug1.png" style="position:absolute;left:248px;top:86px;width:32px;height:32px;">
+<img src="smooth_rug0.png" style="position:absolute;left:280px;top:86px;width:32px;height:32px;">
+<img src="smooth_rug1.png" style="position:absolute;left:88px;top:118px;width:32px;height:32px;">
+<img src="smooth_rug0.png" style="position:absolute;left:120px;top:118px;width:32px;height:32px;">
+<img src="smooth_rug1.png" style="position:absolute;left:152px;top:118px;width:32px;height:32px;">
+<img src="smooth_rug0.png" style="position:absolute;left:184px;top:118px;width:32px;height:32px;">
+<img src="smooth_rug1.png" style="position:absolute;left:216px;top:118px;width:32px;height:32px;">
+<img src="smooth_rug0.png" style="position:absolute;left:248px;top:118px;width:32px;height:32px;">
+<img src="smooth_rug1.png" style="position:absolute;left:280px;top:118px;width:32px;height:32px;">
+<img src="smooth_rug0.png" style="position:absolute;left:88px;top:150px;width:32px;height:32px;">
+<img src="smooth_rug1.png" style="position:absolute;left:120px;top:150px;width:32px;height:32px;">
+<img src="smooth_rug0.png" style="position:absolute;left:152px;top:150px;width:32px;height:32px;">
+<img src="smooth_rug1.png" style="position:absolute;left:184px;top:150px;width:32px;height:32px;">
+<img src="smooth_rug0.png" style="position:absolute;left:216px;top:150px;width:32px;height:32px;">
+<img src="smooth_rug1.png" style="position:absolute;left:248px;top:150px;width:32px;height:32px;">
+<img src="smooth_rug0.png" style="position:absolute;left:280px;top:150px;width:32px;height:32px;">
+<div class="nightveil board"></div>
+<img src="smooth_raw4.png" style="position:absolute;left:88px;top:22px;width:32px;height:32px;">
+<img src="smooth_raw0.png" style="position:absolute;left:120px;top:22px;width:32px;height:32px;">
+<img src="smooth_raw1.png" style="position:absolute;left:152px;top:22px;width:32px;height:32px;">
+<img src="smooth_raw0.png" style="position:absolute;left:184px;top:22px;width:32px;height:32px;">
+<img src="smooth_raw4.png" style="position:absolute;left:216px;top:22px;width:32px;height:32px;">
+<img src="smooth_raw1.png" style="position:absolute;left:248px;top:22px;width:32px;height:32px;">
+<img src="smooth_raw2.png" style="position:absolute;left:280px;top:22px;width:32px;height:32px;">
+<img src="smooth_cat0_2.png" style="position:absolute;left:88px;top:54px;width:32px;height:32px;filter:brightness(0.92);">
+<img src="smooth_cat0_1.png" style="position:absolute;left:120px;top:54px;width:32px;height:32px;filter:brightness(0.92);">
+<img src="smooth_cat1_3.png" style="position:absolute;left:152px;top:54px;width:32px;height:32px;filter:drop-shadow(0 0 5px #ffd27a) brightness(1.25);">
+<img src="smooth_raw0.png" style="position:absolute;left:184px;top:54px;width:32px;height:32px;">
+<img src="smooth_cat0_3.png" style="position:absolute;left:216px;top:54px;width:32px;height:32px;filter:brightness(0.92);">
+<img src="smooth_raw3.png" style="position:absolute;left:248px;top:54px;width:32px;height:32px;">
+<img src="smooth_cat0_1.png" style="position:absolute;left:280px;top:54px;width:32px;height:32px;filter:brightness(0.92);">
+<img src="smooth_cat2_2.png" style="position:absolute;left:88px;top:86px;width:32px;height:32px;filter:brightness(0.92);">
+<img src="smooth_cat2_3.png" style="position:absolute;left:120px;top:86px;width:32px;height:32px;filter:brightness(0.92);">
+<img src="smooth_cat2_1.png" style="position:absolute;left:152px;top:86px;width:32px;height:32px;filter:brightness(0.92);">
+<img src="smooth_cat2_4.png" style="position:absolute;left:184px;top:86px;width:32px;height:32px;filter:drop-shadow(0 0 5px #ffd27a) brightness(1.25);">
+<img src="smooth_cat2_2.png" style="position:absolute;left:216px;top:86px;width:32px;height:32px;filter:brightness(0.92);">
+<img src="smooth_cat2_1.png" style="position:absolute;left:248px;top:86px;width:32px;height:32px;filter:brightness(0.92);">
+<img src="smooth_cat2_2.png" style="position:absolute;left:280px;top:86px;width:32px;height:32px;filter:brightness(0.92);">
+<img src="smooth_cat1_1.png" style="position:absolute;left:88px;top:118px;width:32px;height:32px;filter:brightness(0.92);">
+<img src="smooth_cat1_2.png" style="position:absolute;left:120px;top:118px;width:32px;height:32px;filter:drop-shadow(0 0 5px #ffd27a) brightness(1.25);">
+<img src="smooth_raw1.png" style="position:absolute;left:152px;top:118px;width:32px;height:32px;">
+<img src="smooth_cat1_4.png" style="position:absolute;left:184px;top:118px;width:32px;height:32px;filter:drop-shadow(0 0 5px #ffd27a) brightness(1.25);">
+<img src="smooth_cat1_2.png" style="position:absolute;left:216px;top:118px;width:32px;height:32px;filter:brightness(0.92);">
+<img src="smooth_cat3_2.png" style="position:absolute;left:248px;top:118px;width:32px;height:32px;filter:brightness(0.92);">
+<img src="smooth_cat1_1.png" style="position:absolute;left:280px;top:118px;width:32px;height:32px;filter:brightness(0.92);">
+<img src="smooth_raw1.png" style="position:absolute;left:88px;top:150px;width:32px;height:32px;">
+<img src="smooth_cat4_1.png" style="position:absolute;left:120px;top:150px;width:32px;height:32px;filter:brightness(0.92);">
+<img src="smooth_raw0.png" style="position:absolute;left:152px;top:150px;width:32px;height:32px;">
+<img src="smooth_cat3_1.png" style="position:absolute;left:184px;top:150px;width:32px;height:32px;filter:brightness(0.92);">
+<img src="smooth_raw2.png" style="position:absolute;left:216px;top:150px;width:32px;height:32px;">
+<img src="smooth_raw4.png" style="position:absolute;left:248px;top:150px;width:32px;height:32px;">
+<img src="smooth_cat3_3.png" style="position:absolute;left:280px;top:150px;width:32px;height:32px;filter:brightness(0.92);">
+<img src="smooth_wall0.png" style="position:absolute;left:88px;top:0px;width:32px;height:22px;">
+<img src="smooth_wall0.png" style="position:absolute;left:120px;top:0px;width:32px;height:22px;">
+<img src="smooth_wall0.png" style="position:absolute;left:152px;top:0px;width:32px;height:22px;">
+<img src="smooth_wall2.png" style="position:absolute;left:184px;top:0px;width:32px;height:22px;">
+<img src="smooth_wall0.png" style="position:absolute;left:216px;top:0px;width:32px;height:22px;">
+<img src="smooth_wall0.png" style="position:absolute;left:248px;top:0px;width:32px;height:22px;">
+<img src="smooth_wall0.png" style="position:absolute;left:280px;top:0px;width:32px;height:22px;">
+<img src="smooth_shore.png" style="position:absolute;left:88px;top:182px;width:32px;height:22px;">
+<img src="smooth_shore.png" style="position:absolute;left:120px;top:182px;width:32px;height:22px;">
+<img src="smooth_shore.png" style="position:absolute;left:152px;top:182px;width:32px;height:22px;">
+<img src="smooth_shore.png" style="position:absolute;left:184px;top:182px;width:32px;height:22px;">
+<img src="smooth_shore.png" style="position:absolute;left:216px;top:182px;width:32px;height:22px;">
+<img src="smooth_shore.png" style="position:absolute;left:248px;top:182px;width:32px;height:22px;">
+<img src="smooth_shore.png" style="position:absolute;left:280px;top:182px;width:32px;height:22px;">
+<img src="smooth_sea1.png" style="position:absolute;left:-8px;top:204px;width:32px;height:32px;">
+<img src="smooth_sea1.png" style="position:absolute;left:24px;top:204px;width:32px;height:32px;">
+<img src="smooth_sea1.png" style="position:absolute;left:56px;top:204px;width:32px;height:32px;">
+<img src="smooth_sea1.png" style="position:absolute;left:88px;top:204px;width:32px;height:32px;">
+<img src="smooth_sea1.png" style="position:absolute;left:120px;top:204px;width:32px;height:32px;">
+<img src="smooth_sea1.png" style="position:absolute;left:152px;top:204px;width:32px;height:32px;">
+<img src="smooth_sea1.png" style="position:absolute;left:184px;top:204px;width:32px;height:32px;">
+<img src="smooth_sea1.png" style="position:absolute;left:216px;top:204px;width:32px;height:32px;">
+<img src="smooth_sea1.png" style="position:absolute;left:248px;top:204px;width:32px;height:32px;">
+<img src="smooth_sea1.png" style="position:absolute;left:280px;top:204px;width:32px;height:32px;">
+<img src="smooth_sea1.png" style="position:absolute;left:312px;top:204px;width:32px;height:32px;">
+<img src="smooth_sea1.png" style="position:absolute;left:344px;top:204px;width:32px;height:32px;">
+<img src="smooth_sea1.png" style="position:absolute;left:376px;top:204px;width:32px;height:32px;">
+<img src="smooth_berg3.png" style="position:absolute;left:184px;top:196px;width:32px;height:32px;">
+<div class="nightveil all"></div>
+<img src="smooth_mouse0.png" style="position:absolute;left:116px;top:196px;width:40px;height:40px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.6));">
+<img src="smooth_mouse2.png" style="position:absolute;left:212px;top:150px;width:40px;height:40px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.6));">
+<img src="smooth_mouse1.png" style="position:absolute;left:276px;top:205px;width:40px;height:40px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.6));">
+<img src="smooth_mouse0.png" style="position:absolute;left:148px;top:118px;width:40px;height:40px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.6));">
+<div class="trail" style="left:170px;top:158px;width:60px;transform:rotate(90deg)"></div>
+<img src="smooth_shot2.png" style="position:absolute;left:194px;top:184px;width:12px;height:12px;filter:drop-shadow(0 0 4px #fff7c0);">
+<div class="trail gun" style="left:152px;top:132px;width:70px"></div>
+<img src="smooth_shot1.png" style="position:absolute;left:218px;top:128px;width:12px;height:12px;filter:drop-shadow(0 0 4px #ffb347);">
+<div class="burst" style="left:228px;top:168px"></div>
+<img src="smooth_spark.png" style="position:absolute;left:230px;top:174px;width:12px;height:12px;">
+<img src="smooth_spark.png" style="position:absolute;left:239px;top:168px;width:12px;height:12px;">
+<img src="smooth_spark.png" style="position:absolute;left:222px;top:179px;width:12px;height:12px;">
+<img src="smooth_spark.png" style="position:absolute;left:235px;top:183px;width:12px;height:12px;">
+<div class="ring" style="left:92px;top:26px"></div>
+<img src="smooth_snow.png" style="position:absolute;left:214px;top:160px;width:10px;height:10px;opacity:.85;">
+<img src="smooth_snow.png" style="position:absolute;left:226px;top:172px;width:10px;height:10px;opacity:.85;">
+<img src="smooth_snow.png" style="position:absolute;left:204px;top:176px;width:10px;height:10px;opacity:.85;">
+<img src="smooth_snow.png" style="position:absolute;left:236px;top:156px;width:10px;height:10px;opacity:.85;">
+<div class="firefly" style="left:20px;top:140px"></div>
+<div class="firefly" style="left:60px;top:40px"></div>
+<div class="firefly" style="left:370px;top:120px"></div>
+<div class="firefly" style="left:330px;top:200px"></div>
+<div class="firefly" style="left:30px;top:210px"></div>
+</div></div><p class="cap">Top screen, night: glows, trails, sparks, fireflies</p></div>
+  </div>
+  <div class="closeup smooth"><img src="smooth_cat0_4.png"><img src="smooth_cat1_3.png"><img src="smooth_cat2_4.png"><img src="smooth_cat3_2.png"><img src="smooth_raw0.png"><img src="smooth_mouse0.png"></div><p class="cap">Close-up, 3x</p>
+</div>
+</div>
+<p class="subtitle" style="margin-top:14px">Click the one you prefer (you can also say "A but..." in the chat). The bottom-screen layout comes next.</p>

@@ -1,0 +1,62 @@
+# Milestone 4 run: the title with its logo, every menu (How to Play, the gallery, the pause menu, the reward choice, placing a reward,
+# game over), a new game with the coach tips, a day with a merge (floating "+N moves"), a chest, a toss, an undo, an event start
+# (the announcement, then the name floating over the field), a night at 4x (Storm, 240 mice, a Rat King burst) and game over.
+# Start with no save (New Game is then the selected title item), so run it with --fresh:
+#   EMU_WAIT_TENTHS=3000 3ds/tools/emu_run.sh --fresh 3ds/tools/m4_run.txt .superpowers/sdd/2026-12-06-3ds-milestone-4-menus-audio/task-9-emu/m4_run
+# the title with its logo, How to Play, the gallery
+w60 shot:title_logo
+D w4 shot:title_tips_sel
+L w4 shot:title_help_sel
+A w10 shot:help_0 R w4 R w4 R w4 R w4 R w4 R w4 R w4 shot:help_last
+B w6 U w4 E w10 shot:gallery_0 R w4 R w4 R w4 R w4 R w4 R w4 R w4 w10 shot:gallery_fx B w10 shot:title_back
+# a new game with the coach tips: welcome, door, enemies, a family tip, a first build, an event announcement, the start of a night
+set:tips=on w5
+A w45
+shot:welcome_a w150 shot:welcome_typed
+A w6 shot:door_a w150 shot:door_typed
+A w6 shot:enemy1_a w150 shot:enemy1_typed
+A w6 shot:enemy2_a w150 shot:enemy2_typed
+A w6 shot:enemy3_a w150 shot:enemy3_typed
+A w10 shot:iceberg_tip w150 shot:iceberg_typed
+A w30 shot:board_free
+# the first-move hint: 150 idle frames with tips on and no move made yet; the cursor card says it and the cursor sits on the tile to push
+w170 shot:hint_a
+A U w60 shot:family_a w150 shot:family_typed
+A w30
+set:match w10 A U w60 w60 shot:build_a w150 shot:build_typed
+A w30 A w60 shot:build_next
+A w30 A w30 A w30
+set:event=3 w30 shot:event_a w150 shot:event_typed
+A w10 shot:event_closed w60 B w6
+RT w10 RT w60 shot:night_a w40 shot:night_b
+set:over w30 shot:over
+A w20
+# a day with the tips off: a merge with its floating bonus, a chest, a toss, a push, an undo, the pause menu
+set:tips=off w5
+A w45 set:match w10 shot:day_board
+A U w16 shot:bonus_a w14 shot:bonus_b w14 shot:bonus_c w40
+D D R R A A w5 shot:chest_a w10 shot:chest_b w60
+L L L L L A D w4 shot:toss_a w6 shot:toss_b w60
+A L w5 shot:push_a w60
+LT w1 shot:undo_a w10 shot:undo_b w40
+S w10 shot:pause
+RT w10 shot:pause_help
+B w6 shot:pause_again
+LT w6 shot:pause_music_off
+LT w6 A w6
+# an event start (Storm): the announcement, then the name floating over the field
+set:event=3 w25 shot:event_modal
+A w8 A w3 shot:event_float_a w20 shot:event_float_b w40 shot:event_gone
+# a 240-mouse night at 4x under Storm, a Rat King burst
+w20 RT w10 RT w2 set:crowd set:hearts=50 w3 shot:storm_1x
+set:hearts=50 A A w8 set:hearts=50 shot:storm_4x set:burst w4 shot:storm_burst_a w6 shot:storm_burst_b w10 set:hearts=50 shot:storm_burst_c
+# the reward choice, placing a reward, game over
+set:reward w10 shot:perk_0
+D w4 shot:perk_1
+A w20 A w20 A w20
+set:place w20 shot:place
+R w4 D w4 shot:place_moved
+set:place=ice w20 shot:place_ice
+set:over w30 shot:over_2
+A w20 shot:title_after_over
+quit

@@ -1,0 +1,5 @@
+# Frame cost (script build, bottom screen readout): the title with no save, a day field, the title with a saved run. Run with --fresh.
+w60 shot:t_title_demo w30 shot:t_title_demo2
+A w60 A w20 A w20 w40 shot:t_day_a w30 shot:t_day_b
+S w10 B w60 shot:t_title_run_a w30 shot:t_title_run_b
+quit

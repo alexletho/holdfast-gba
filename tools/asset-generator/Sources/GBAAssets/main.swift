@@ -6,110 +6,9 @@ import Foundation
 import ImageIO
 import UniformTypeIdentifiers
 import HoldfastCore
+import HoldfastArt
 
 // MARK: - Pixel images
-
-struct Px { var r, g, b, a: UInt8 }
-struct Img {
-    let w, h: Int
-    var px: [Px]
-    init(w: Int, h: Int) { self.w = w; self.h = h; px = Array(repeating: Px(r: 0, g: 0, b: 0, a: 0), count: w * h) }
-    subscript(x: Int, y: Int) -> Px {
-        get { px[y * w + x] }
-        set { px[y * w + x] = newValue }
-    }
-}
-
-let ink = Px(r: 42, g: 33, b: 64, a: 255)
-
-/// Render a drawing (100×100 design space) at `size` px: supersample 4×, box-filter down,
-/// threshold alpha, then add a crisp 1-px ink outline so it reads at tiny sizes.
-func render(size: Int, inset: CGFloat = 0.9, outline: Bool = true, opaque: Bool = false, _ draw: (Pen) -> Void) -> Img {
-    let ss = 4, big = size * ss
-    let ctx = CGContext(data: nil, width: big, height: big, bitsPerComponent: 8, bytesPerRow: big * 4,
-                        space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
-    let s = CGFloat(big) / 100
-    ctx.translateBy(x: 0, y: CGFloat(big))
-    ctx.scaleBy(x: s, y: -s)
-    if inset < 1 {
-        ctx.translateBy(x: 50 * (1 - inset), y: 50 * (1 - inset))
-        ctx.scaleBy(x: inset, y: inset)
-    }
-    var pen = Pen(ctx: ctx)
-    pen.line = 6
-    draw(pen)
-    let data = ctx.data!.assumingMemoryBound(to: UInt8.self)
-    var out = Img(w: size, h: size)
-    for y in 0..<size {
-        for x in 0..<size {
-            var r = 0, g = 0, b = 0, a = 0
-            for dy in 0..<ss {
-                for dx in 0..<ss {
-                    let i = ((y * ss + dy) * big + (x * ss + dx)) * 4
-                    r += Int(data[i]); g += Int(data[i + 1]); b += Int(data[i + 2]); a += Int(data[i + 3])
-                }
-            }
-            let n = ss * ss
-            if opaque || a / n >= 110 {
-                let aa = max(1, a)
-                out[x, y] = Px(r: UInt8(min(255, r * 255 / aa)), g: UInt8(min(255, g * 255 / aa)), b: UInt8(min(255, b * 255 / aa)), a: 255)
-            }
-        }
-    }
-    if outline {
-        let src = out
-        for y in 0..<size {
-            for x in 0..<size where src[x, y].a == 0 {
-                let near = [(1, 0), (-1, 0), (0, 1), (0, -1)].contains { (dx, dy) in
-                    let nx = x + dx, ny = y + dy
-                    return nx >= 0 && ny >= 0 && nx < size && ny < size && src[nx, ny].a > 0
-                }
-                if near { out[x, y] = ink }
-            }
-        }
-    }
-    return out
-}
-
-/// Like render, for any size: the design space is 100 units wide and 100·h/w tall.
-func renderWH(_ w: Int, _ h: Int, outline: Bool = true, opaque: Bool = false, _ draw: (Pen) -> Void) -> Img {
-    let ss = 4, bw = w * ss, bh = h * ss
-    let ctx = CGContext(data: nil, width: bw, height: bh, bitsPerComponent: 8, bytesPerRow: bw * 4,
-                        space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
-    let s = CGFloat(bw) / 100
-    ctx.translateBy(x: 0, y: CGFloat(bh))
-    ctx.scaleBy(x: s, y: -s)
-    var pen = Pen(ctx: ctx)
-    pen.line = 6
-    draw(pen)
-    let data = ctx.data!.assumingMemoryBound(to: UInt8.self)
-    var out = Img(w: w, h: h)
-    for y in 0..<h {
-        for x in 0..<w {
-            var r = 0, g = 0, b = 0, a = 0
-            for dy in 0..<ss { for dx in 0..<ss {
-                let i = ((y * ss + dy) * bw + (x * ss + dx)) * 4
-                r += Int(data[i]); g += Int(data[i + 1]); b += Int(data[i + 2]); a += Int(data[i + 3])
-            } }
-            let n = ss * ss
-            if opaque || a / n >= 110 {
-                let aa = max(1, a)
-                out[x, y] = Px(r: UInt8(min(255, r * 255 / aa)), g: UInt8(min(255, g * 255 / aa)), b: UInt8(min(255, b * 255 / aa)), a: 255)
-            }
-        }
-    }
-    if outline {
-        let src = out
-        for y in 0..<h { for x in 0..<w where src[x, y].a == 0 {
-            let near = [(1, 0), (-1, 0), (0, 1), (0, -1)].contains { (dx, dy) in
-                let nx = x + dx, ny = y + dy
-                return nx >= 0 && ny >= 0 && nx < w && ny < h && src[nx, ny].a > 0
-            }
-            if near { out[x, y] = ink }
-        } }
-    }
-    return out
-}
 
 func sprite(_ s: Sprite, size: Int = 16, inset: CGFloat = 0.9, outline: Bool = true, opaque: Bool = false) -> Img {
     render(size: size, inset: inset, outline: outline, opaque: opaque) { s.draw(in: $0) }
@@ -133,25 +32,6 @@ func solid(_ c: Px, size: Int = 16) -> Img {
 
 func pxColor(_ r: Double, _ g: Double, _ b: Double) -> Px { Px(r: UInt8(r * 255), g: UInt8(g * 255), b: UInt8(b * 255), a: 255) }
 
-// Small shared icons (100×100 design space).
-func heartIcon(_ p: Pen) {
-    let h = CGMutablePath()
-    h.move(to: CGPoint(x: 50, y: 88))
-    h.addCurve(to: CGPoint(x: 8, y: 38), control1: CGPoint(x: 30, y: 72), control2: CGPoint(x: 8, y: 58))
-    h.addArc(center: CGPoint(x: 29, y: 34), radius: 21, startAngle: .pi, endAngle: 0, clockwise: false)
-    h.addArc(center: CGPoint(x: 71, y: 34), radius: 21, startAngle: .pi, endAngle: 0, clockwise: false)
-    h.addCurve(to: CGPoint(x: 50, y: 88), control1: CGPoint(x: 92, y: 58), control2: CGPoint(x: 70, y: 72))
-    p.shade(h, RGB(0xF2414E), outline: false)
-}
-func sunIcon(_ p: Pen) { p.shade(Pen.star(50, 50, points: 8, outer: 48, inner: 30), RGB(0xFFD34E), outline: false) }
-func moonIcon(_ p: Pen) {
-    p.fill(Pen.circle(50, 50, 44), RGB(0xFFE07A))
-    p.punch(Pen.circle(72, 36, 38))
-}
-func swapIcon(_ p: Pen) {
-    p.fill(Pen.poly([(8, 34), (40, 8), (40, 24), (92, 24), (92, 44), (40, 44), (40, 60)]), .white)
-    p.fill(Pen.poly([(92, 66), (60, 40), (60, 56), (8, 56), (8, 76), (60, 76), (60, 92)]), .white)
-}
 func arrowIcon(_ p: Pen) {
     let m = CGMutablePath()
     m.move(to: CGPoint(x: 18, y: 66)); m.addLine(to: CGPoint(x: 50, y: 34)); m.addLine(to: CGPoint(x: 82, y: 66))
@@ -367,30 +247,6 @@ let outDir = URL(fileURLWithPath: args[1])
 
 // ---- The cat set (the GBA version has one theme; see CatArt.swift) ----
 let background = pxColor(0.30, 0.24, 0.42), accent = pxColor(1.0, 0.62, 0.25)
-func piece(_ size: Int, _ k: Kind, _ tier: Int) -> Img {
-    if tier == 0 { return render(size: size, inset: 1.0) { CatArt.raw(k, $0) } }
-    // Built pieces sit on a card in their family colour, with a role badge (top right) and level stars (bottom).
-    // The card gets deeper and richer each level (pale I -> full colour IV with a glow), so levels read at a glance.
-    return render(size: size, inset: 1.0) { p in
-        let fam = ArtPalette.family(k)
-        let fill: [CGFloat] = [0, 0.72, 0.5, 0.28, 0.1], border: [CGFloat] = [0, 0.35, 0, 0, 0]
-        if tier >= 4 { p.fill(Pen.rect(0, 0, 100, 100, r: 20), RGB(0xFFE27A, 0.95)) }
-        let cardFill = fam.lighter(fill[tier])
-        p.shade(Pen.rect(4, 4, 92, 92, r: 16), cardFill, gloss: tier >= 3, lineWidth: 5)
-        let edge = border[tier] > 0 ? fam.lighter(border[tier]) : (tier >= 3 ? fam.darker(0.25) : fam)
-        p.stroke(Pen.rect(9, 9, 82, 82, r: 12), edge, width: tier >= 3 ? 8 : 6)
-        p.ctx.saveGState(); p.ctx.translateBy(x: 9, y: 5); p.ctx.scaleBy(x: 0.82, y: 0.82)
-        CatArt.built(k, tier, p)
-        p.ctx.restoreGState()
-        p.ctx.saveGState(); p.ctx.translateBy(x: 66, y: 2); p.ctx.scaleBy(x: 0.32, y: 0.32)
-        CatArt.badge(k, p)
-        p.ctx.restoreGState()
-        for i in 0..<tier {
-            let x = 50 + CGFloat(i) * 15 - CGFloat(tier - 1) * 7.5
-            p.shade(Pen.star(x, 91, points: 4, outer: 8.5, inner: 3.6, rotation: 0), ArtPalette.tier(tier).lighter(0.25), gloss: false, lineWidth: 2.2)
-        }
-    }
-}
 // The board art is drawn (vector art in CatArt.swift), rendered at 24x24: one cell = 3x3 background tiles.
 var pieces: [Img] = Kind.allCases.map { piece(24, $0, 0) }                                       // 0..4 raw
 for k in Kind.allCases { for t in 1...4 { pieces.append(piece(24, k, t)) } }                    // 5..24 built

@@ -1,0 +1,25 @@
+# Milestone 2: each move's events played in order, as on the GBA. Shots are taken mid-playback, so tiles show
+# between cells. Run with --fresh (the board depends on the frame New Game is pressed on):
+#   3ds/tools/emu_run.sh --fresh 3ds/tools/moves.txt build/3ds_moves
+w30
+A w45 shot:start
+# A plain swap: the coin at (3,3) and the Yarn at (2,3) trade places (14-frame flights).
+A L w6 shot:swap
+w20
+# Undo plays the swap backwards.
+LT w6 shot:undo
+w20
+# Push the coin at (3,1) down: three coins in column 3 merge (flights, then a pop), then tiles fall from the wall.
+U U A D w20 shot:merge
+w8 shot:fall
+w60 shot:merged
+# Earthquake week: at the next dawn every tile flies to where the quake put it.
+set:event=11 w10
+RT w4 RT w2 set:endnight
+w8 shot:quake1
+w8 shot:quake2
+w8 shot:quake3
+w8 shot:quake4
+w8 shot:quake5
+w60 shot:quakedone
+quit

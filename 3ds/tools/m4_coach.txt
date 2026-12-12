@@ -1,0 +1,23 @@
+# Milestone 4 coach: the welcome tip mid-typing and typed out, the door tip (spotlight on the door), the enemy tips (spotlight
+# on the water lane), a family tip after a first build (the cat's range lit), an event announcement, and the start of a night.
+# Run with --fresh (tips are on from set:tips=on before New Game):
+#   3ds/tools/emu_run.sh --fresh 3ds/tools/m4_coach.txt .superpowers/sdd/2026-12-06-3ds-milestone-4-menus-audio/task-6-emu
+w30 set:tips=on w5
+A w45
+shot:welcome_a w8 shot:welcome_b w6 shot:welcome_c w150 shot:welcome_typed
+A w6 shot:door_a w150 shot:door_typed
+A w6 shot:enemy1_a w150 shot:enemy1_typed
+A w6 shot:enemy2_a w150 shot:enemy2_typed
+A w6 shot:enemy3_a w150 shot:enemy3_typed
+A w10 shot:iceberg_tip w150 shot:iceberg_typed
+A w30 shot:board_free
+A U w60 shot:family_a w150 shot:family_typed
+A w30
+set:match w10 A U w60 w60 shot:build_a w150 shot:build_typed
+A w30 A w60 shot:build_next
+A w30 A w30 A w30
+set:event=3 w30 shot:event_a w150 shot:event_typed
+A w10 shot:event_closed
+RT w10 RT w60 shot:night_a w40 shot:night_b
+A w5 shot:night_c
+quit

@@ -1,0 +1,7 @@
+# Fix round 2 shots: the gallery's frame-time line, then placing with a message banner showing (and the hint back after it times out). Run with --fresh.
+w30 E w10 shot:gallery B w10
+A w45
+A w20 A w20 w30
+LT w4 shot:day_msg
+set:place w5 shot:place_banner w200 shot:place_hint_back
+quit

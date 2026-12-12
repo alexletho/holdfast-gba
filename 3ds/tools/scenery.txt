@@ -1,0 +1,16 @@
+# Milestone 2, Task 10: the scenery, and tiles behind windows clipped by the GPU scissor. Not yet run (the emulator was
+# unavailable when written). Run with --fresh:  3ds/tools/emu_run.sh --fresh 3ds/tools/scenery.txt build/3ds_scenery
+# set:walls puts a window in columns 1 and 5 and a door in column 3, with a cat behind each (Gun Cat II, Ice Cat III,
+# Tower Cat IV: the last has a glow wider than its cell). Intended shots, and what "correct" looks like:
+#   day_start   new game, plain stone wall, the room (cat tree and lantern left, bookshelf and yarn basket right), rug, shore, sea.
+#   day_walls   the three openings each show the top ~22 px of a cat's card inside the arch/doorway only. Nothing drawn
+#               under the wall strip (y > 22 px) except the board's own pieces; nothing in the stone beside an opening or
+#               in the room beside the wall (the Tower Cat IV glow must not leak). If the cats show elsewhere (a band
+#               at the top-left, or cut off sideways), the scissor mapping in 3ds/source/scissor.h is wrong: fix it there.
+#   day_sea2    30 frames on: the sea's other frame (the waves moved), everything else still.
+#   night       the same walls at night under the blue tint, cats still only inside the openings, mice walking up.
+w30 A w45 shot:day_start
+set:walls w10 shot:day_walls
+w31 shot:day_sea2
+RT w4 RT w2 set:mixed set:mice w20 shot:night
+quit

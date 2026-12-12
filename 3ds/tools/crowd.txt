@@ -1,0 +1,6 @@
+# A full field (240 mice) under fire from every kind of cat. Run with --fresh:
+#   3ds/tools/emu_run.sh --fresh 3ds/tools/crowd.txt build/3ds_crowd
+w30 A w45
+RT w4 RT w2 set:mixed set:crowd w5 shot:crowd
+A A w60 shot:crowd4x
+quit

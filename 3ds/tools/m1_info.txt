@@ -1,0 +1,21 @@
+# Milestone 1 fix wave: the GBA's gameplay information on the 3DS. Run with --fresh (New Game is then selected):
+#   3ds/tools/emu_run.sh --fresh 3ds/tools/m1_info.txt build/3ds_info
+# info_peeks: day 1, tonight's mice peeking up from the sea under each lane, with counts.
+w30 A w45
+w10 shot:info_peeks
+# info_merge: B held on a Gun Cat III (column 0, row 3): range tint along the row, gold outline on its partner.
+set:mixed w2 L w4 L w4 L w4 HB w20 shot:info_merge RB w10
+# info_event: a new weekly event (Fog) announced with its text; fog hides the peeks.
+set:event=1 w10 shot:info_event
+# info_fog: once the announcement is gone, fog still shows "Next in the wall" (it hides only tonight's mice).
+w600 shot:info_fog
+set:event=0 w10
+# info_arrow*: day 7, the Rat King's lane arrow (it blinks fast: one of the three shots catches it lit).
+set:day=5 RT w4 RT w2 set:endnight w60
+# info_peeks6: day 6, more mice: lanes with several show a count.
+shot:info_peeks6
+RT w4 RT w2 set:endnight w60
+shot:info_arrow1 w2 shot:info_arrow2 w2 shot:info_arrow3
+# info_bosshp: the Rat King's night, its health on the bottom screen.
+RT w4 RT w2 set:mice set:boss w10 shot:info_bosshp
+quit

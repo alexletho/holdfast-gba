@@ -1,0 +1,14 @@
+# Milestone 3, task 8: every event's look (day bounty, festival, quake; night Bounty to Festival). set:event= switches the event mid-run. Run with --fresh:
+#   3ds/tools/emu_run.sh --fresh 3ds/tools/m3_events_b.txt .superpowers/sdd/2026-12-05-3ds-milestone-3-effects/task-8-emu/<fresh folder>
+w30 A w45 set:mixed w5
+set:event=7 w100 shot:day_bounty
+set:event=12 w100 shot:day_fest
+set:event=11 w100 shot:day_quake
+set:event=0 w5 RT w4 RT w2 set:mice w3
+set:mice set:event=7 w130 shot:night_bounty_a w20 shot:night_bounty_b
+set:mice set:event=8 w130 shot:night_swarm_a w20 shot:night_swarm_b
+set:mice set:event=9 w130 shot:night_iron_a w20 shot:night_iron_b
+set:mice set:event=10 w130 shot:night_mob_a w20 shot:night_mob_b
+set:mice set:event=11 w130 shot:night_quake_a w20 shot:night_quake_b
+set:mice set:event=12 w130 shot:night_fest_a w20 shot:night_fest_b
+quit

@@ -1,0 +1,11 @@
+# Milestone 4, task 8: the floating words over the field: "+N moves" at the merge cell (mid-rise), an event's name when its announcement
+# closes, the Earthquake shuffle's word mid-field. Tips are off in the script build; announcements show anyway. Run with --fresh:
+#   3ds/tools/emu_run.sh --fresh 3ds/tools/m4_float.txt .superpowers/sdd/2026-12-06-3ds-milestone-4-menus-audio/task-8-emu
+w30 A w45
+set:match w10
+A U w16 shot:bonus_a w14 shot:bonus_b w14 shot:bonus_c w16 shot:bonus_d w30 shot:bonus_gone
+set:event=3 w25 shot:event_modal
+A w8 A w3 shot:event_float_a w15 shot:event_float_b w20 shot:event_float_c w40 shot:event_gone
+set:event=11 w25 A w8 A w3 shot:quakename_a w20 shot:quakename_b w50
+RT w4 RT w2 set:endnight w6 shot:quake_a w6 shot:quake_b w10 shot:quake_c w30 shot:quake_d
+quit

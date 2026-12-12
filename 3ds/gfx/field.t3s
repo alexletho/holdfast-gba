@@ -1,0 +1,17 @@
+--atlas -f rgba8888 -z auto
+field/field_cursor.png
+field/field_rug_0.png
+field/field_rug_1.png
+field/field_sea_0.png
+field/field_sea_1.png
+field/field_shore.png
+field/field_shot_0.png
+field/field_shot_1.png
+field/field_shot_2.png
+field/field_shot_3.png
+field/field_shot_4.png
+field/field_side_0.png
+field/field_side_1.png
+field/field_wall_0.png
+field/field_wall_1.png
+field/field_wall_2.png

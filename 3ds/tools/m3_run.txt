@@ -1,0 +1,76 @@
+# Milestone 3 run: the effects page (every effect, every event), a day (drop, merge, chest, toss, heart, push, undo), dusk, night, dawn,
+# then a 4x 240-mouse night under Storm and one under Festival, each with a Rat King burst (set:burst). Read the bottom screen's CPU on the crowd shots.
+# Start with no save (New Game is then the selected title item), so run it with --fresh:
+#   3ds/tools/emu_run.sh --fresh 3ds/tools/m3_run.txt .superpowers/sdd/2026-12-05-3ds-milestone-3-effects/task-9-emu
+w30 E w10 RT w40 shot:gal_crowd RT w5
+R R R R R R R w20 shot:fx_page
+A w3 shot:fx_00_merge_a w18 shot:fx_00_merge_b w50
+A w3 shot:fx_01_chest_a w18 shot:fx_01_chest_b w50
+A w3 shot:fx_02_bonus_a w18 shot:fx_02_bonus_b w50
+A w3 shot:fx_03_toss_a w18 shot:fx_03_toss_b w50
+A w3 shot:fx_04_heart_a w18 shot:fx_04_heart_b w50
+A w3 shot:fx_05_push_a w18 shot:fx_05_push_b w50
+A w3 shot:fx_06_undo_a w18 shot:fx_06_undo_b w50
+A w3 shot:fx_07_drop_a w18 shot:fx_07_drop_b w50
+A w3 shot:fx_08_quake_a w18 shot:fx_08_quake_b w50
+A w3 shot:fx_09_poof_a w10 shot:fx_09_poof_b w50
+A w3 shot:fx_10_bite_a w10 shot:fx_10_bite_b w50
+A w3 shot:fx_11_burst_a w10 shot:fx_11_burst_b w50
+A w3 shot:fx_12_tower_a w10 shot:fx_12_tower_b w50
+A w3 shot:fx_13_gun_a w10 shot:fx_13_gun_b w50
+A w3 shot:fx_14_archer_a w10 shot:fx_14_archer_b w50
+A w3 shot:fx_15_ice_a w10 shot:fx_15_ice_b w50
+# the milestone 3 effects sample, one by one (fxNext is 0 here): a merge (flash, pop, stars), the Yarn's heart pop, a mouse poof, a Storm night (rain, lightning)
+A w8 shot:sample_merge_1_flash w3 shot:sample_merge_2_pop w4 shot:sample_merge_3_stars w10 shot:sample_merge_4_end w40
+A A A A w13 shot:sample_heart_1 w6 shot:sample_heart_2 w8 shot:sample_heart_3 w10 shot:sample_heart_4 w40
+A A A A A w4 shot:sample_poof_1 w4 shot:sample_poof_2 w6 shot:sample_poof_3 w30
+D D D w40 shot:sample_storm_0 w25 shot:sample_storm_1 w25 shot:sample_storm_2 w25 shot:sample_storm_3 w25 shot:sample_storm_4 w25 shot:sample_storm_5 w25 shot:sample_storm_6 w25 shot:sample_storm_7
+U U U A A A A A A w20
+# the event weather on the page, by day (a day effect stages the day): none, then each event
+A w60 shot:ev_day_none
+D w60 shot:ev_01
+D w60 shot:ev_02
+D w60 shot:ev_03
+D w60 shot:ev_04
+D w60 shot:ev_05
+D w60 shot:ev_06
+D w60 shot:ev_07
+D w60 shot:ev_08
+D w60 shot:ev_09
+D w60 shot:ev_10
+D w60 shot:ev_11
+D w60 shot:ev_12
+D w5 shot:ev_none
+# the same weather at night: Storm, then Festival (the stage goes to night with a night effect)
+D D D A A A A A A A A A A w4 shot:st_poof A w3 shot:st_bite w10 A w4 shot:st_burst_a w6 shot:st_burst_b w12 shot:st_burst_c w30 shot:st_after
+D D D D D D D D D A w6 shot:fest_tower w20 shot:fest_tower_b
+L w2 shot:left_clean w30 shot:left_clean_b
+B w10 shot:title_after
+# a day
+A w45 set:match w10 shot:day_board
+A U w4 shot:merge_a w6 shot:merge_b w6 shot:merge_c w8 shot:merge_d w60
+D D R R A A w5 shot:chest_a w6 shot:chest_b w8 shot:chest_c w10 shot:chest_d w60
+L L L L L A D w4 shot:toss_a w3 shot:toss_b w3 shot:toss_c w4 shot:toss_d w4 shot:toss_e w60
+U U U U R R R R R R A U w8 shot:heart_a w10 shot:heart_b w60
+A L w5 shot:push_a w4 shot:push_b w60
+LT w1 shot:undo_a w3 shot:undo_b w5 shot:undo_c w40
+# dusk, night, dawn
+RT w4 RT w2 set:mixed set:mice w10 shot:dusk_a w25 shot:dusk_b w25 shot:dusk_c w40 shot:night
+set:endnight w15 shot:dawn_a w20 shot:dawn_b w40 shot:dawn_c
+# 240 mice at 4x under Storm, then under Festival; then a Rat King at the wall (set:burst). The crowd kills a run within a few frames at 4x, so each
+# reading is a fresh game (A, A on the game-over screen and the title) and the burst comes within ~10 frames of 4x. The bottom screen's CPU is the
+# PREVIOUS frame's, and the frame after a shot is slow (it saves the BMP): so the burst frame's (N+1) cost is read from a shot of N+2 with nothing
+# saved just before (w0), and frame N+3's from a shot of N+4 (w2).
+set:event=3 w5 RT w4 RT w2 set:crowd set:hearts=50 w3 shot:storm_1x
+set:hearts=50 A A w3 shot:storm_4x set:hearts=50 w4 set:hearts=50 set:burst w0 shot:storm_burst0_a w3 shot:storm_burst0_b w3 shot:storm_burst0_c
+w60 A w10 A w45
+set:event=3 w5 RT w4 RT w2 set:crowd set:hearts=50 A A w4 set:hearts=50 set:burst w2 shot:storm_burst2_a w3 shot:storm_burst2_b w3 shot:storm_burst2_c
+w60 A w10 A w45
+set:event=12 w5 RT w4 RT w2 set:crowd set:hearts=50 w3 shot:fest_1x
+set:hearts=50 A A w3 shot:fest_4x set:hearts=50 w4 set:hearts=50 set:burst w0 shot:fest_burst0_a w3 shot:fest_burst0_b w3 shot:fest_burst0_c
+w60 A w10 A w45
+set:event=12 w5 RT w4 RT w2 set:crowd set:hearts=50 A A w4 set:hearts=50 set:burst w2 shot:fest_burst2_a w3 shot:fest_burst2_b w3 shot:fest_burst2_c
+# the Rat King's red lane warning on its day: a fresh game (A, A on game over and the title), day 7, boss lane 4 (set:bosslane), two shots of its slow breath
+w60 A w10 A w45 set:day=7 set:bosslane=4 w10 shot:lane_warning_a w70 shot:lane_warning_b
+w30
+quit

@@ -1,0 +1,37 @@
+# Milestone 2 run: a day with moves and a merge, every gallery page, the crowd, a night at 4x with the crowd, dawn.
+# Run with --fresh:  3ds/tools/emu_run.sh --fresh 3ds/tools/m2_run.txt build/3ds_m2
+# The day starts exactly as moves.txt does (the first board depends on the frame New Game is pressed on), so the same
+# push merges three coins. In the gallery L is the d-pad left (page back) and R the d-pad right (page forward);
+# LT (the L shoulder) switches idle and RT (the R shoulder) shows the crowd.
+w30
+A w45 shot:day_start
+A L w6 shot:day_swap
+w20
+LT w6 shot:day_undo
+w20
+U U A D w20 shot:day_merge
+w8 shot:day_fall
+w60 shot:day_merged
+# Leave to the title (START pauses, B saves and quits), then the gallery on SELECT: each page is shot while its family acts in turn.
+S w4 B w20
+E w30 shot:g1_tower
+R w30 shot:g2_gun
+R w30 shot:g3_archer
+R w30 shot:g4_ice
+R w30 shot:g5_chests
+A w14 shot:g5_chests_open
+R w30 shot:g6_icebergs
+R w30 shot:g7_mice
+# Full idle (breathing, tails, ears, shimmer) on the Mice and the Tower Cats.
+LT w30 shot:g7_mice_full
+L L L L L L w30 shot:g1_tower_full
+# The crowd: 240 mice and 2 Rat Kings, CPU and GPU ms on the bottom screen.
+RT w60 shot:g_crowd
+RT B w20
+# Back to the run (Continue), then a night at 4x with the crowd (it overruns the wall in a few frames: shot early).
+A w20
+RT w4 RT w2 set:mixed set:crowd w5 shot:night_crowd
+A A w4 shot:night_crowd4x
+# Dawn: the night ends at once.
+set:endnight w70 shot:dawn
+quit

@@ -1,0 +1,8 @@
+# Milestone 3, task 8: Festival confetti at night start and dawn, the 240-mouse crowd at 4x under Festival and Storm (the
+# CPU readout), the Earthquake's dawn shuffle (shake). Run with --fresh:
+#   3ds/tools/emu_run.sh --fresh 3ds/tools/m3_events_c.txt .superpowers/sdd/2026-12-05-3ds-milestone-3-effects/task-8-emu/<fresh folder>
+w30 A w45 set:mixed w5 set:event=12 w5
+RT w4 RT w2 shot:conf_a w8 shot:conf_b w30 shot:conf_c
+set:event=12 set:endnight w3 shot:dawn_a w15 shot:dawn_b w60
+set:event=11 w5 RT w4 RT w2 set:endnight w30 shot:quake_a w5 shot:quake_b w5 shot:quake_c w5 shot:quake_d
+quit

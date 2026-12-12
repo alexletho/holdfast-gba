@@ -1,0 +1,4 @@
+# Continue check, part 2: relaunch with the save left by cont1.txt or cont_night.txt (run without --fresh).
+# Run: 3ds/tools/emu_run.sh 3ds/tools/cont2.txt <same out-dir>. title3 must offer Continue (selected);
+# continued must be the board of the last save point.
+w30 shot:title3 A w20 shot:continued quit
