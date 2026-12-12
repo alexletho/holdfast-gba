@@ -6,10 +6,6 @@
 *.sav
 *.ss[0-9]
 
-# Swift package build (asset generator)
-.build/
-.swiftpm/
-
 # Local previews and notes
 /music_preview/
 /screenshots/

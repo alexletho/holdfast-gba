@@ -43,11 +43,7 @@ stress: $(SRC) source/*.h
 	$(OBJCOPY) -O binary build/stress/holdfast_stress.elf build/stress/holdfast_stress.gba
 	$(GBAFIX) build/stress/holdfast_stress.gba -tHFSTRESS -cHLDS -mHF
 
-# Regenerates source/assets.c and assets.h from tools/asset-generator (macOS, Swift 5.9+).
-assets:
-	cd tools/asset-generator && swift build -c release --product GBAAssets && SWIFT_DETERMINISTIC_HASHING=1 .build/release/GBAAssets ../../source
-
 clean:
 	rm -rf build holdfast.elf holdfast.gba
 
-.PHONY: all test balance stress assets clean
+.PHONY: all test balance stress clean

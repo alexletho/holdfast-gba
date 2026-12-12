@@ -143,7 +143,7 @@ static void test_boss_and_perk(void) {
     CHECK(g.phase == PH_DAY && g.day == WEEK + 1, "day 8 after reward");
 }
 
-// Same greedy player as the Swift DifficultyTests. Also checks, day by day, that a week never has more
+// A greedy player. Also checks, day by day, that a week never has more
 // than one event and that an event never changes or stops before that week's boss.
 static int eventProblems, eventWeeks;
 static int greedy_bot(uint32_t seed) {
