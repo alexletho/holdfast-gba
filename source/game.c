@@ -556,10 +556,8 @@ static void plan_wave(Game *g) {
     g->nextSpawn = 0;
 }
 
-typedef char mouse_indexes_fit_in_a_byte[MAX_ENEMIES <= 255 ? 1 : -1];
-
-static bool spawn_enemy(Game *g, int type, int col, int32_t y) {
-    if (g->nEnemies >= MAX_ENEMIES) return false;
+static void spawn_enemy(Game *g, int type, int col, int32_t y) {
+    if (g->nEnemies >= MAX_ENEMIES) return;
     Enemy *e = &g->enemies[g->nEnemies++];
     memset(e, 0, sizeof *e);
     e->type = (uint8_t)type;
@@ -567,25 +565,15 @@ static bool spawn_enemy(Game *g, int type, int col, int32_t y) {
     e->y = y;
     e->hp = e->maxhp = enemy_hp(type, g->day);
     e->id = g->nextEnemyId++;
-    return true;
-}
-
-// Puts a mouse at the front of tonight's queue: it waits at sea and comes in as soon as there is room.
-static void queue_spawn(Game *g, int type, int col) {
-    if (g->nPlan >= MAX_PLAN) return;   // out of reach: a boss night's plan is far below MAX_PLAN
-    memmove(&g->plan[g->nextSpawn + 1], &g->plan[g->nextSpawn], (size_t)(g->nPlan - g->nextSpawn) * sizeof g->plan[0]);
-    g->plan[g->nextSpawn] = (Spawn){(uint16_t)g->nightFrames, (uint8_t)type, (uint8_t)col};
-    g->nPlan++;
 }
 
 // A dead Rat King bursts into plain Mice right where it fell. Each is flung a
 // little way in a random direction (up to ~0.36 cells), which spreads them along its column.
-// If the field is full, the rest wait at sea in the King's lane and come in when there is room.
 static void boss_burst(Game *g, int col, int32_t y) {
     for (int k = 0; k < boss_split(g->day); k++) {
         int32_t dy = (rnd_int(g, 73) - 36) * Q16 / 100;
         int32_t by = y + dy < Q16 / 10 ? Q16 / 10 : y + dy;
-        if (!spawn_enemy(g, E_GRUNT, col, by)) queue_spawn(g, E_GRUNT, col);
+        spawn_enemy(g, E_GRUNT, col, by);
     }
 }
 
@@ -620,7 +608,6 @@ int game_boss_lane(const Game *g) {
 }
 
 static bool perk_available(const Game *g, int p) {
-    if (p == P_PIERCING) return false;   // retired: too strong. The slot stays so saves keep their layout.
     bool repeatable = p == P_EXTRA_MOVES || p == P_FORTIFY || p == P_REINFORCEMENTS || p == P_NEW_DOOR || p == P_NEW_WINDOW || p == P_PLACE;
     if (p == P_HEARTS || p == P_FORTIFY) return g->maxHearts < HEARTS_CAP;
     if (p == P_DEEP_WATER) return !g->deepWater;
@@ -686,8 +673,7 @@ static int row_of(const Enemy *e) {
 }
 
 static void cev(CombatLog *log, uint8_t type, int x, int y, uint8_t kind, uint8_t tier, uint16_t id, int32_t ey, uint8_t etype, int value) {
-    // The last slot is kept for CE_NIGHT_OVER: it ends the night on screen and saves, so it must never drop.
-    if (!log || log->n >= MAX_CEVENTS - (type == CE_NIGHT_OVER ? 0 : 1)) return;
+    if (!log || log->n >= MAX_CEVENTS) return;
     CEvent *e = &log->e[log->n++];
     e->type = type; e->x = (int8_t)x; e->y = (int8_t)y; e->kind = kind; e->tier = tier;
     e->enemyId = id; e->ey = ey; e->etype = etype; e->value = (int16_t)value;
@@ -765,6 +751,7 @@ void game_step_night(Game *g, CombatLog *log) {
     }
     int sentryRange[MAX_TIER + 1];
     for (int t = 1; t <= MAX_TIER; t++) sentryRange[t] = sentry_range(g, t);
+    bool piercing = g->perks[P_PIERCING] != 0;
 
     for (int y = 0; y < BH; y++)
         for (int x = 0; x < BW; x++) {
@@ -798,11 +785,12 @@ void game_step_night(Game *g, CombatLog *log) {
                         }
                     }
             } else {
-                // Column: closest to the wall.
+                // Column: closest to the wall (or every mouse in the lane with Piercing Shots).
                 for (int k = 0; k < colCount[x]; k++) {
                     int i = colList[x][k];
                     if (g->enemies[i].hp <= 0) continue;
-                    if (best < 0 || g->enemies[i].y < g->enemies[best].y) best = i;
+                    if (piercing) targets[nt++] = (uint8_t)i;
+                    else if (best < 0 || g->enemies[i].y < g->enemies[best].y) best = i;
                 }
             }
             if (best >= 0) targets[nt++] = (uint8_t)best;

@@ -1,7 +1,0 @@
---atlas -f rgba8888 -z auto
-ui/ui_guide.png
-ui/ui_heart.png
-ui/ui_logo.png
-ui/ui_moon.png
-ui/ui_moves.png
-ui/ui_sun.png

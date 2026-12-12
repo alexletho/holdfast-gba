@@ -1,4 +1,0 @@
-# Continue check, part 1: quit during the day. New game, one push (a save point), then quit.
-# Run: 3ds/tools/emu_run.sh --fresh 3ds/tools/cont1.txt build/3ds_cont, then cont2.txt (no --fresh).
-# Continue must show this board.
-w30 A w45 A L w10 shot:beforequit quit
